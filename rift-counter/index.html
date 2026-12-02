@@ -19,6 +19,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+.dl{margin-top:10px;display:inline-flex;gap:6px;align-items:center;padding:4px 12px;border:1px solid rgba(200,170,110,.45);border-radius:999px;color:var(--muted);font-size:.9rem;background:rgba(10,25,47,.55)}
+.dl[hidden]{display:none}
+.dl-n{color:var(--gold-hi);font-weight:700}
 :root{
   --bg0:#060D1A; --bg1:#0A192F; --panel:#0C1C33; --panel2:#0F2440;
   --gold:#C8AA6E; --gold-hi:#F0E6D2; --gold-lo:#785A28;
@@ -219,6 +222,7 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
             <span lang="ar">حمّل التطبيق (Android)</span><span lang="en">Download for Android</span>
           </a></span>
           <div class="meta"><span dir="ltr">v1.0.1 · Android 7+</span><span class="sep">|</span><a href="https://github.com/maple-and-pixel/rift-counter-releases/releases"><span lang="ar">كل الإصدارات</span><span lang="en">All releases</span></a></div>
+          <div class="dl" id="dl" hidden><span class="dl-n" dir="ltr" id="dl-n"></span> <span lang="ar">تحميل</span><span lang="en">downloads</span></div>
         </div>
       </div>
     </section>
@@ -301,6 +305,15 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
     btn.setAttribute('aria-label',l==='ar'?'Switch to English':'التبديل للعربية');
     try{localStorage.setItem('rc-lang',l)}catch(e){}
   }
+  // live download counter (GitHub API, public). Shown only at 10+; any failure stays silent.
+  try{
+    fetch('https://api.github.com/repos/maple-and-pixel/rift-counter-releases/releases?per_page=100')
+      .then(function(r){return r.ok?r.json():[]})
+      .then(function(rel){
+        var n=0;(rel||[]).forEach(function(x){(x.assets||[]).forEach(function(a){n+=a.download_count||0})});
+        if(n>=10){document.getElementById('dl-n').textContent=n.toLocaleString('en')+'+';document.getElementById('dl').hidden=false}
+      }).catch(function(){});
+  }catch(e){}
   var saved;try{saved=localStorage.getItem('rc-lang')}catch(e){}
   if(saved==='en')set('en');
   btn.addEventListener('click',function(){set(html.lang==='ar'?'en':'ar')});
