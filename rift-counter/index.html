@@ -21,6 +21,8 @@
 <style>
 .dl{margin-top:10px;display:inline-flex;gap:6px;align-items:center;padding:4px 12px;border:1px solid rgba(200,170,110,.45);border-radius:999px;color:var(--muted);font-size:.9rem;background:rgba(10,25,47,.55)}
 .dl[hidden]{display:none}
+.cbx-card{padding:16px;min-height:120px}
+.cbx-card iframe{width:100%!important;border:0;color-scheme:dark}
 .dl-n{color:var(--gold-hi);font-weight:700}
 :root{
   --bg0:#060D1A; --bg1:#0A192F; --panel:#0C1C33; --panel2:#0F2440;
@@ -286,6 +288,11 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
         <div class="meta"><span dir="ltr">v1.0.1 · Android 7+</span><span class="sep">|</span><a href="https://github.com/maple-and-pixel/rift-counter-releases/releases"><span lang="ar">كل الإصدارات</span><span lang="en">All releases</span></a></div>
       </div>
     </section>
+
+    <section aria-labelledby="c">
+      <h2 class="h2" id="c"><b></b><span lang="ar">آراء اللاعيبة</span><span lang="en">Player feedback</span><b></b></h2>
+      <div class="bevel cbx-card"><div class="commentbox" id="cbx"></div></div>
+    </section>
   </main>
 
   <footer>
@@ -314,6 +321,24 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
         if(n>=10){document.getElementById('dl-n').textContent=n.toLocaleString('en')+'+';document.getElementById('dl').hidden=false}
       }).catch(function(){});
   }catch(e){}
+  // CommentBox.io: loaded only when the section scrolls near, so the page stays light.
+  (function(){
+    var box=document.getElementById('cbx'),done=false;
+    function load(){
+      if(done)return;done=true;
+      var s=document.createElement('script');s.src='https://unpkg.com/commentbox.io/dist/commentBox.min.js';s.async=true;
+      s.onload=function(){try{commentBox('5632788409614336-proj',{
+        className:'commentbox',
+        defaultBoxId:'rift-counter',
+        backgroundColor:'#0A192F',textColor:'#E8EEF5',subtextColor:'#A3B3C7'
+      })}catch(e){}};
+      document.body.appendChild(s);
+    }
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){load();io.disconnect()}},{rootMargin:'600px'});
+      io.observe(box);
+    }else load();
+  })();
   var saved;try{saved=localStorage.getItem('rc-lang')}catch(e){}
   if(saved==='en')set('en');
   btn.addEventListener('click',function(){set(html.lang==='ar'?'en':'ar')});
