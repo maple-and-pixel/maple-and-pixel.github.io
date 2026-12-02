@@ -21,8 +21,50 @@
 <style>
 .dl{margin-top:10px;display:inline-flex;gap:6px;align-items:center;padding:4px 12px;border:1px solid rgba(200,170,110,.45);border-radius:999px;color:var(--muted);font-size:.9rem;background:rgba(10,25,47,.55)}
 .dl[hidden]{display:none}
-.cbx-card{padding:16px;min-height:120px}
-.cbx-card iframe{width:100%!important;border:0;color-scheme:dark}
+.fb-card{max-width:560px;margin:0 auto;padding:26px 22px 22px}
+.fb-head{text-align:center;display:grid;justify-items:center;gap:6px;margin-bottom:6px}
+.fb-crest{width:52px;height:52px;border-radius:50%;filter:drop-shadow(0 0 10px rgba(10,200,185,.55))}
+.fb-t{margin:4px 0 0;font-size:1.25rem;color:var(--gold-hi)}
+.fb-sub{margin:0;color:var(--muted);font-size:.95rem}
+.fb-div{display:flex;align-items:center;gap:10px;width:70%;margin-top:6px}
+.fb-div b{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.fb-div i{font-style:normal;color:var(--gold);font-size:.8rem}
+.fb{display:grid;gap:10px}
+.fb[hidden]{display:none}
+.fb-cats{border:0;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{cursor:pointer;padding:6px 14px;border:1px solid rgba(200,170,110,.4);border-radius:999px;color:var(--muted);background:rgba(10,25,47,.6);font-size:.9rem;transition:all .15s}
+.chips label:hover{border-color:var(--gold);color:var(--ink)}
+.chips input:checked+label{border-color:var(--cyan);color:var(--cyan-hi);background:rgba(10,200,185,.12);box-shadow:0 0 10px rgba(10,200,185,.3)}
+.chips input:focus-visible+label{outline:2px solid var(--cyan-hi);outline-offset:2px}
+.fb-i::placeholder{color:#6f8197}
+.fb-btn{justify-self:stretch;display:block;width:100%}
+.fb-btn .btn{width:100%;justify-content:center}
+.fb-thanks{text-align:center;display:grid;justify-items:center;gap:14px;padding:18px 0 6px;animation:fbIn .45s ease}
+.fb-thanks[hidden]{display:none}
+.fb-tk-crest{position:relative;width:72px;height:72px}
+.fb-tk-crest img{width:72px;height:72px;border-radius:50%;filter:drop-shadow(0 0 16px rgba(10,200,185,.7))}
+.fb-check{position:absolute;bottom:-6px;inset-inline-end:-10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,var(--gold-hi),var(--gold) 50%,var(--gold-lo));color:#060D1A;font-weight:900;box-shadow:0 0 12px rgba(200,170,110,.6)}
+.fb-tk-msg{margin:0;color:var(--ink);font-size:1.05rem;line-height:1.7;max-width:420px}
+.fb-again{background:transparent;border:1px solid rgba(200,170,110,.5);color:var(--gold);padding:8px 18px;border-radius:999px;font:inherit;cursor:pointer}
+.fb-again:hover{border-color:var(--gold);color:var(--gold-hi)}
+@keyframes fbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fb-thanks{animation:none}}
+.fb-l{color:var(--gold);font-weight:700;font-size:.95rem;padding:0}
+.fb-i{width:100%;box-sizing:border-box;background:rgba(10,25,47,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ink);border:1px solid rgba(200,170,110,.35);border-radius:6px;padding:10px 12px;font:inherit;resize:vertical;transition:border-color .15s,box-shadow .15s}
+.fb-i:focus{border-color:#0AC8B9;outline:none;box-shadow:0 0 0 2px rgba(10,200,185,.25),0 0 14px rgba(10,200,185,.35)}
+.fb-stars{border:0;margin:0;padding:0}
+.stars{display:inline-flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:2rem;line-height:1;color:#2a3a52;cursor:pointer;transition:color .15s,transform .15s}
+.stars label:hover,.stars label:hover~label,.stars input:checked~label{color:var(--gold);text-shadow:0 0 10px rgba(200,170,110,.5)}
+.stars input:focus-visible+label{outline:2px solid var(--cyan-hi);outline-offset:2px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.fb .btn-wrap{justify-self:start}
+.fb-msg{margin:0;min-height:1.4em;color:var(--muted)}
+.fb-msg.ok{color:var(--cyan-hi);font-weight:700}
+.fb-msg.err{color:#ff8a8a}
 .dl-n{color:var(--gold-hi);font-weight:700}
 :root{
   --bg0:#060D1A; --bg1:#0A192F; --panel:#0C1C33; --panel2:#0F2440;
@@ -291,7 +333,47 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
 
     <section aria-labelledby="c">
       <h2 class="h2" id="c"><b></b><span lang="ar">آراء اللاعيبة</span><span lang="en">Player feedback</span><b></b></h2>
-      <div class="bevel cbx-card"><div class="commentbox" id="cbx"></div></div>
+      <div class="bevel fb-card" id="fb-card">
+      <div class="fb-head">
+        <img class="fb-crest" src="assets/logo.webp" alt="" width="52" height="52">
+        <h3 class="fb-t"><span lang="ar">شاركنا رأيك في Rift Counter</span><span lang="en">Share Your Feedback</span></h3>
+        <p class="fb-sub"><span lang="ar">اقتراحك بيطوّر التحديث الجاي</span><span lang="en">Your idea shapes the next update</span></p>
+        <div class="fb-div" aria-hidden="true"><b></b><i>◆</i><b></b></div>
+      </div>
+      <form class="fb" id="fb" novalidate>
+        <label class="fb-l" for="fb-name"><span lang="ar">الاسم (اختياري)</span><span lang="en">Name (optional)</span></label>
+        <input class="fb-i" id="fb-name" name="name" maxlength="40" autocomplete="nickname" data-ph-ar="اسمك في اللعبة مثلاً" data-ph-en="e.g. your in-game name">
+        <fieldset class="fb-cats">
+          <legend class="fb-l"><span lang="ar">نوع رسالتك</span><span lang="en">Topic</span></legend>
+          <div class="chips">
+            <input type="radio" name="cat" id="c1" value="feature"><label for="c1"><span lang="ar">اقتراح ميزة</span><span lang="en">Feature idea</span></label>
+            <input type="radio" name="cat" id="c2" value="bug"><label for="c2"><span lang="ar">مشكلة</span><span lang="en">Bug</span></label>
+            <input type="radio" name="cat" id="c3" value="build"><label for="c3"><span lang="ar">بيلد بطل</span><span lang="en">Champion build</span></label>
+            <input type="radio" name="cat" id="c4" value="general"><label for="c4"><span lang="ar">رأي عام</span><span lang="en">General</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="fb-stars">
+          <legend class="fb-l"><span lang="ar">تقييمك</span><span lang="en">Your rating</span></legend>
+          <div class="stars" dir="ltr">
+            <input type="radio" name="rating" id="r5" value="5"><label for="r5" title="5">★</label>
+            <input type="radio" name="rating" id="r4" value="4"><label for="r4" title="4">★</label>
+            <input type="radio" name="rating" id="r3" value="3"><label for="r3" title="3">★</label>
+            <input type="radio" name="rating" id="r2" value="2"><label for="r2" title="2">★</label>
+            <input type="radio" name="rating" id="r1" value="1"><label for="r1" title="1">★</label>
+          </div>
+        </fieldset>
+        <label class="fb-l" for="fb-msg"><span lang="ar">رسالتك</span><span lang="en">Your message</span></label>
+        <textarea class="fb-i" id="fb-msg" name="message" rows="4" maxlength="1500" required data-ph-ar="اكتب اقتراحك أو المشكلة اللي قابلتك…" data-ph-en="Write your idea or the issue you ran into…"></textarea>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <span class="btn-wrap fb-btn"><button class="btn" type="submit" id="fb-go"><span lang="ar">ابعت رأيك</span><span lang="en">Send feedback</span></button></span>
+        <p class="fb-msg" id="fb-out" role="status" aria-live="polite"></p>
+      </form>
+      <div class="fb-thanks" id="fb-thanks" hidden tabindex="-1">
+        <div class="fb-tk-crest"><img src="assets/logo.webp" alt="" width="72" height="72"><span class="fb-check" aria-hidden="true">✓</span></div>
+        <p class="fb-tk-msg"><span lang="ar">شكراً لك! رسالتك وصلت وبتساعدنا نطوّر التحديث الجاي</span><span lang="en">Thank you! Your feedback was sent and helps shape the next update.</span></p>
+        <button class="fb-again" type="button" id="fb-again"><span lang="ar">إرسال رسالة أخرى</span><span lang="en">Send another</span></button>
+      </div>
+      </div>
     </section>
   </main>
 
@@ -321,26 +403,32 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
         if(n>=10){document.getElementById('dl-n').textContent=n.toLocaleString('en')+'+';document.getElementById('dl').hidden=false}
       }).catch(function(){});
   }catch(e){}
-  // CommentBox.io: loaded only when the section scrolls near, so the page stays light.
+  // Feedback form → Web3Forms (the access key is public by design; it only lets the form send to the owner's inbox).
   (function(){
-    var box=document.getElementById('cbx'),done=false;
-    function load(){
-      if(done)return;done=true;
-      var s=document.createElement('script');s.src='https://unpkg.com/commentbox.io/dist/commentBox.min.js';s.async=true;
-      s.onload=function(){try{commentBox('5632788409614336-proj',{
-        className:'commentbox',
-        defaultBoxId:'rift-counter',
-        backgroundColor:'#0A192F',textColor:'#E8EEF5',subtextColor:'#A3B3C7'
-      })}catch(e){}};
-      document.body.appendChild(s);
-    }
-    var card=box.parentNode;
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){load();io.disconnect()}},{rootMargin:'600px 0px'});
-      io.observe(card);
-    }
-    // safety net: load anyway once the page is idle
-    window.addEventListener('load',function(){setTimeout(load,2500)});
+    var KEY='WEB3FORMS_ACCESS_KEY';
+    var f=document.getElementById('fb'),out=document.getElementById('fb-out'),go=document.getElementById('fb-go');
+    function say(cls,ar,en){out.className='fb-msg '+cls;out.textContent=html.lang==='ar'?ar:en}
+    var tk=document.getElementById('fb-thanks');
+    function ph(){[].forEach.call(f.querySelectorAll('[data-ph-ar]'),function(el){el.placeholder=el.getAttribute(html.lang==='ar'?'data-ph-ar':'data-ph-en')})}
+    ph();new MutationObserver(ph).observe(html,{attributes:true,attributeFilter:['lang']});
+    function thanks(){f.hidden=true;tk.hidden=false;tk.focus({preventScroll:true})}
+    document.getElementById('fb-again').addEventListener('click',function(){tk.hidden=true;f.hidden=false;out.textContent='';f.message.focus()});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var msg=f.message.value.trim();
+      if(!msg){say('err','اكتب رسالتك الأول','Please write a message');f.message.focus();return}
+      if(f.botcheck.checked)return;
+      var r=(f.querySelector('input[name=rating]:checked')||{}).value||'-';
+      var cat=(f.querySelector('input[name=cat]:checked')||{}).value||'none';
+      go.disabled=true;say('','بيتبعت…','Sending…');
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({access_key:KEY,subject:'Rift Counter feedback ['+cat+'] ('+r+'★)',from_name:'Rift Counter site',
+          name:f.name.value.trim()||'—',category:cat,rating:r,message:msg,page_lang:html.lang,botcheck:false})})
+        .then(function(res){return res.json()})
+        .then(function(d){if(d&&d.success){f.reset();out.textContent='';thanks()}else throw 0})
+        .catch(function(){say('err','حصلت مشكلة، جرّب تاني بعد شوية','Something went wrong, please try again later')})
+        .then(function(){go.disabled=false});
+    });
   })();
   var saved;try{saved=localStorage.getItem('rc-lang')}catch(e){}
   if(saved==='en')set('en');
