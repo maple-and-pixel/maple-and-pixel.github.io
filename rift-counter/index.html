@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rift Counter — البيلد الصح ضد أي فريق</title>
+<meta name="description" content="Rift Counter: البيلد والرونز والتعويذات ضد أي فريق في Wild Rift، مقارنة 5v5، الأقوى في الباتش، وتجميعك الخاص. The right build against any team, in seconds.">
+<meta name="theme-color" content="#060D1A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rift Counter">
+<meta property="og:description" content="البيلد الصح ضد أي فريق، في ثواني · The right build against any team, in seconds">
+<meta property="og:image" content="assets/logo.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#060D1A; --bg1:#0A192F; --panel:#0C1C33; --panel2:#0F2440;
+  --gold:#C8AA6E; --gold-hi:#F0E6D2; --gold-lo:#785A28;
+  --cyan:#0AC8B9; --cyan-hi:#5EF2E4; --ink:#E8EEF5; --muted:#A3B3C7;
+  --cut:14px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  line-height:1.6;
+  background:linear-gradient(180deg,var(--bg0) 0%,var(--bg1) 55%,var(--bg0) 100%) fixed;
+  background-color:var(--bg0);
+  overflow-x:hidden;
+}
+/* language switching */
+html[lang="ar"] [lang="en"]:not(html){display:none!important}
+html[lang="en"] [lang="ar"]:not(html){display:none!important}
+
+a{color:var(--cyan-hi)}
+:focus-visible{outline:2px solid var(--cyan-hi);outline-offset:3px;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- ambient background ---------- */
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sky::before,.sky::after{
+  content:"";position:absolute;width:70vmax;height:70vmax;border-radius:50%;
+  filter:blur(40px);opacity:.5;
+}
+.sky::before{background:radial-gradient(circle,rgba(10,200,185,.22),transparent 60%);top:-25vmax;inset-inline-start:-20vmax;animation:drift 22s ease-in-out infinite alternate}
+.sky::after{background:radial-gradient(circle,rgba(200,170,110,.16),transparent 60%);bottom:-30vmax;inset-inline-end:-25vmax;animation:drift 28s ease-in-out infinite alternate-reverse}
+.sky i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:var(--cyan-hi);box-shadow:0 0 8px 2px rgba(10,200,185,.6);opacity:0;animation:rise linear infinite}
+.sky i:nth-child(3n){background:var(--gold);box-shadow:0 0 8px 2px rgba(200,170,110,.55)}
+.sky i:nth-child(1){left:6%;animation-duration:14s;animation-delay:0s}
+.sky i:nth-child(2){left:18%;animation-duration:19s;animation-delay:4s}
+.sky i:nth-child(3){left:29%;animation-duration:16s;animation-delay:8s}
+.sky i:nth-child(4){left:41%;animation-duration:22s;animation-delay:2s}
+.sky i:nth-child(5){left:53%;animation-duration:17s;animation-delay:10s}
+.sky i:nth-child(6){left:64%;animation-duration:20s;animation-delay:6s}
+.sky i:nth-child(7){left:75%;animation-duration:15s;animation-delay:12s}
+.sky i:nth-child(8){left:86%;animation-duration:21s;animation-delay:3s}
+.sky i:nth-child(9){left:94%;animation-duration:18s;animation-delay:9s}
+.sky i:nth-child(10){left:47%;animation-duration:24s;animation-delay:14s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:.9}80%{opacity:.5}100%{transform:translateY(-105vh) translateX(20px);opacity:0}}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.1)}}
+
+/* ---------- bevel frame ---------- */
+.bevel{
+  position:relative;isolation:isolate;
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
+  background:linear-gradient(160deg,var(--gold-hi) 0%,var(--gold) 30%,var(--gold-lo) 70%,var(--gold) 100%);
+}
+.bevel::before{
+  content:"";position:absolute;inset:1.5px;z-index:-1;
+  clip-path:inherit;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+}
+
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* ---------- top bar ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--gold-hi);text-decoration:none;letter-spacing:.3px}
+.brand img{width:34px;height:34px;border-radius:8px}
+.lang{
+  font:inherit;font-weight:700;font-size:14px;color:var(--gold-hi);cursor:pointer;
+  background:rgba(12,28,51,.8);border:1px solid var(--gold-lo);border-radius:999px;
+  padding:6px 16px;min-height:40px;min-width:64px;transition:border-color .2s,color .2s;
+}
+.lang:hover{border-color:var(--gold);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{display:grid;gap:28px;align-items:center;padding:20px 0 48px;text-align:center}
+.emblem{position:relative;width:min(62vw,260px);margin:0 auto}
+.emblem::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,rgba(10,200,185,.35),transparent 65%);animation:pulse 5s ease-in-out infinite}
+.emblem img{position:relative;width:100%;height:auto;display:block;border-radius:22%;box-shadow:0 0 0 1px rgba(200,170,110,.35),0 20px 50px rgba(0,0,0,.55)}
+@keyframes pulse{50%{transform:scale(1.07);opacity:.7}}
+h1{
+  margin:0;font-size:clamp(2.3rem,9vw,3.6rem);line-height:1.1;font-weight:900;letter-spacing:.5px;
+  background:linear-gradient(180deg,var(--gold-hi) 15%,var(--gold) 60%,#a8864a);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.tagline{margin:10px 0 26px;font-size:clamp(1.1rem,4.4vw,1.4rem);font-weight:700;color:var(--ink)}
+.cta{display:flex;flex-direction:column;align-items:center;gap:12px}
+.btn{
+  --cut:12px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:56px;padding:0 30px;font:inherit;font-size:1.12rem;font-weight:800;text-decoration:none;
+  color:#03201D;background:linear-gradient(180deg,var(--cyan-hi),var(--cyan) 55%,#079184);
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
+  transition:filter .2s,transform .2s;
+}
+.btn:hover{filter:brightness(1.1) drop-shadow(0 0 14px rgba(10,200,185,.6));transform:translateY(-1px)}
+.btn:focus-visible{outline:none;filter:brightness(1.15)}
+.btn-wrap{display:inline-block;padding:2px;border-radius:4px}
+.btn-wrap:focus-within{outline:2px solid var(--gold-hi);outline-offset:3px}
+.btn svg{width:22px;height:22px;flex:none}
+.meta{font-size:.9rem;color:var(--muted)}
+.meta a{color:var(--gold);text-underline-offset:3px}
+.meta a:hover{color:var(--gold-hi)}
+.sep{margin:0 6px;opacity:.6}
+
+/* ---------- section headings ---------- */
+section{padding:40px 0}
+.h2{display:flex;align-items:center;gap:14px;justify-content:center;margin:0 0 26px;font-size:clamp(1.35rem,5vw,1.8rem);font-weight:800;color:var(--gold)}
+.h2::before,.h2::after{content:"";height:1px;flex:1;max-width:120px;background:linear-gradient(90deg,transparent,var(--gold))}
+.h2::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.h2 b{display:inline-block;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex:none}
+
+/* ---------- features ---------- */
+.feats{display:grid;gap:16px;grid-template-columns:1fr}
+.feat{padding:22px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start}
+.feat .ic{grid-row:span 2;width:52px;height:52px;display:grid;place-items:center;border:1px solid rgba(10,200,185,.45);background:rgba(10,200,185,.08);transform:rotate(45deg);margin:6px}
+.feat .ic svg{transform:rotate(-45deg);width:26px;height:26px;color:var(--cyan-hi)}
+.feat h3{margin:0;font-size:1.15rem;font-weight:800;color:var(--gold-hi)}
+.feat p{margin:0;color:var(--muted);font-size:.98rem}
+
+/* ---------- shots ---------- */
+.strip{
+  display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:8px max(16px,calc(50% - 120px)) 20px;margin:0 -16px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+}
+.strip::-webkit-scrollbar{display:none}
+.phone{
+  flex:none;width:240px;scroll-snap-align:center;margin:0;
+  padding:8px;border-radius:30px;
+  background:linear-gradient(160deg,var(--gold-hi),var(--gold) 30%,var(--gold-lo) 70%,var(--gold));
+  box-shadow:0 18px 40px rgba(0,0,0,.5);
+  transition:transform .3s,opacity .3s;
+}
+.phone .scr{border-radius:23px;overflow:hidden;background:var(--bg0);aspect-ratio:9/19.5;border:2px solid #050a14}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
+.arrow{
+  width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:var(--gold-hi);
+  background:rgba(12,28,51,.85);border:1px solid var(--gold-lo);transform:rotate(45deg);transition:border-color .2s;
+}
+.arrow:hover{border-color:var(--gold)}
+.arrow svg{transform:rotate(-45deg);width:18px;height:18px}
+html[dir="rtl"] .arrow svg{transform:rotate(-45deg) scaleX(-1)}
+.dots{display:flex;gap:8px}
+.dots button{width:10px;height:10px;padding:0;border:1px solid var(--gold);background:transparent;transform:rotate(45deg);cursor:pointer}
+.dots button[aria-current="true"]{background:var(--cyan);border-color:var(--cyan-hi)}
+
+/* ---------- steps ---------- */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{padding:18px 20px;display:flex;gap:16px;align-items:center;counter-increment:s;font-weight:600}
+.steps li::after{
+  content:counter(s);order:-1;flex:none;width:38px;height:38px;display:grid;place-items:center;
+  font-weight:900;color:var(--bg0);background:linear-gradient(180deg,var(--gold-hi),var(--gold));
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+}
+.steps .cta{margin-top:24px}
+
+/* ---------- footer ---------- */
+footer{margin-top:30px;padding:30px 0 40px;border-top:1px solid rgba(200,170,110,.25);color:var(--muted);font-size:.82rem;text-align:center}
+footer p{margin:0 auto 10px;max-width:760px}
+footer .legal-en{direction:ltr;unicode-bidi:isolate}
+footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
+
+/* ---------- desktop ---------- */
+@media (min-width:860px){
+  .hero{grid-template-columns:1fr 1fr;text-align:start;padding:50px 0 70px}
+  .emblem{width:340px;order:2}
+  .cta{align-items:flex-start}
+  .feats{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .steps li{flex-direction:column;text-align:center}
+  .phone{width:260px}
+  .strip{padding-inline:max(16px,calc(50% - 130px))}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .sky i{display:none}
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top"><img src="assets/logo.webp" alt="" width="34" height="34">Rift Counter</a>
+    <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="t">
+      <div class="emblem"><img src="assets/logo.webp" width="512" height="512" alt="Rift Counter logo" fetchpriority="high"></div>
+      <div>
+        <h1 id="t">Rift Counter</h1>
+        <p class="tagline"><span lang="ar">البيلد الصح ضد أي فريق، في ثواني</span><span lang="en">The right build against any team, in seconds</span></p>
+        <div class="cta">
+          <span class="btn-wrap"><a class="btn" href="https://github.com/maple-and-pixel/rift-counter-releases/releases/latest/download/RiftCounter.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
+            <span lang="ar">حمّل التطبيق (Android)</span><span lang="en">Download for Android</span>
+          </a></span>
+          <div class="meta"><span dir="ltr">v1.0.1 · Android 7+</span><span class="sep">|</span><a href="https://github.com/maple-and-pixel/rift-counter-releases/releases"><span lang="ar">كل الإصدارات</span><span lang="en">All releases</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="f">
+      <h2 class="h2" id="f"><b></b><span lang="ar">جوّه التطبيق</span><span lang="en">Inside the app</span><b></b></h2>
+      <div class="feats">
+        <article class="feat bevel">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg></div>
+          <h3><span lang="ar">ضد مين؟</span><span lang="en">Counter?</span></h3>
+          <p><span lang="ar">اختار بطلك والأعداء (وعلّم خصم اللاين ★) وخد البيلد والرونز والتعويذات فوراً.</span><span lang="en">Pick your champion and enemies (star your lane opponent ★) for an instant build, runes and spells.</span></p>
+        </article>
+        <article class="feat bevel">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M9 20V4M15 20v-7M20 20V8"/></svg></div>
+          <h3><span lang="ar">مقارنة 5v5</span><span lang="en">Draft</span></h3>
+          <p><span lang="ar">قارن الفريقين: الضرر والقوة والمواجهات.</span><span lang="en">Compare both teams' damage, strengths and matchups.</span></p>
+        </article>
+        <article class="feat bevel">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></div>
+          <h3><span lang="ar">الأقوى في الباتش</span><span lang="en">Tier List</span></h3>
+          <p><span lang="ar">نسب الفوز والاختيار والحظر في كل رانك.</span><span lang="en">Win, pick and ban rates across ranks.</span></p>
+        </article>
+        <article class="feat bevel">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg></div>
+          <h3><span lang="ar">تجميعي الخاص</span><span lang="en">Custom Build</span></h3>
+          <p><span lang="ar">جرّب أي تجميعة واكشف التعارض قبل الماتش.</span><span lang="en">Test any build and catch conflicts before the match.</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="s">
+      <h2 class="h2" id="s"><b></b><span lang="ar">لقطات</span><span lang="en">Screenshots</span><b></b></h2>
+      <div class="strip" id="strip" tabindex="0" role="region" aria-labelledby="s">
+        <figure class="phone"><div class="scr"><img src="assets/shot-1.webp" width="600" height="1300" loading="lazy" alt="Counter screen: your champion, enemy team and the counter build"></div></figure>
+        <figure class="phone"><div class="scr"><img src="assets/shot-2.webp" width="600" height="1300" loading="lazy" alt="Champion page for Kayn (blue form) with build and runes"></div></figure>
+        <figure class="phone"><div class="scr"><img src="assets/shot-3.webp" width="600" height="1299" loading="lazy" alt="Champions grid"></div></figure>
+        <figure class="phone"><div class="scr"><img src="assets/shot-4.webp" width="600" height="1300" loading="lazy" alt="Custom build sandbox with stat icons"></div></figure>
+        <figure class="phone"><div class="scr"><img src="assets/shot-5.webp" width="600" height="1300" loading="lazy" alt="Runes browser"></div></figure>
+        <figure class="phone"><div class="scr"><img src="assets/shot-6.webp" width="450" height="974" loading="lazy" alt="Tier list with win, pick and ban rates"></div></figure>
+        <figure class="phone"><div class="scr"><img src="assets/shot-7.webp" width="281" height="608" loading="lazy" alt="5v5 draft comparison bars"></div></figure>
+      </div>
+      <div class="nav">
+        <button class="arrow" type="button" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="dots" id="dots"></div>
+        <button class="arrow" type="button" id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </section>
+
+    <section aria-labelledby="i">
+      <h2 class="h2" id="i"><b></b><span lang="ar">التثبيت</span><span lang="en">Install</span><b></b></h2>
+      <ol class="steps">
+        <li class="bevel"><span lang="ar">حمّل ملف الـ APK</span><span lang="en">Download the APK</span></li>
+        <li class="bevel"><span lang="ar">اسمح بالتثبيت من المصدر ده</span><span lang="en">Allow installs from this source</span></li>
+        <li class="bevel"><span lang="ar">افتح التطبيق</span><span lang="en">Open the app</span></li>
+      </ol>
+      <div class="cta" style="margin-top:24px;align-items:center">
+        <span class="btn-wrap"><a class="btn" href="https://github.com/maple-and-pixel/rift-counter-releases/releases/latest/download/RiftCounter.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
+          <span lang="ar">حمّل التطبيق (Android)</span><span lang="en">Download for Android</span>
+        </a></span>
+        <div class="meta"><span dir="ltr">v1.0.1 · Android 7+</span><span class="sep">|</span><a href="https://github.com/maple-and-pixel/rift-counter-releases/releases"><span lang="ar">كل الإصدارات</span><span lang="en">All releases</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="legal-en" lang="en-x-legal" dir="ltr">Rift Counter isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+    <p lang="ar">تطبيق Rift Counter غير معتمد من Riot Games ولا يعبّر عن آراء Riot Games أو أي حد مشارك رسمياً في إنتاج أو إدارة ممتلكات Riot Games. Riot Games وكل الممتلكات المرتبطة بيها علامات تجارية أو علامات تجارية مسجّلة لشركة Riot Games, Inc.</p>
+    <p class="copy">© Maple &amp; Pixel</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var html=document.documentElement,btn=document.getElementById('lang');
+  var T={ar:'Rift Counter — البيلد الصح ضد أي فريق',en:'Rift Counter — The right build against any team'};
+  function set(l){
+    html.lang=l;html.dir=l==='ar'?'rtl':'ltr';document.title=T[l];
+    btn.textContent=l==='ar'?'EN':'عربي';
+    btn.setAttribute('aria-label',l==='ar'?'Switch to English':'التبديل للعربية');
+    try{localStorage.setItem('rc-lang',l)}catch(e){}
+  }
+  var saved;try{saved=localStorage.getItem('rc-lang')}catch(e){}
+  if(saved==='en')set('en');
+  btn.addEventListener('click',function(){set(html.lang==='ar'?'en':'ar')});
+
+  var strip=document.getElementById('strip'),items=strip.querySelectorAll('.phone'),dots=document.getElementById('dots'),cur=0;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(i){
+    cur=Math.max(0,Math.min(items.length-1,i));
+    var it=items[cur],r=strip.getBoundingClientRect(),ir=it.getBoundingClientRect();
+    strip.scrollBy({left:(ir.left+ir.width/2)-(r.left+r.width/2),behavior:reduce?'auto':'smooth'});
+  }
+  items.forEach(function(it,i){
+    var d=document.createElement('button');d.type='button';d.setAttribute('aria-label',String(i+1));
+    d.addEventListener('click',function(){go(i)});dots.appendChild(d);
+  });
+  function mark(){
+    var r=strip.getBoundingClientRect(),c=r.left+r.width/2,best=0,bd=1e9;
+    items.forEach(function(it,i){var ir=it.getBoundingClientRect(),dd=Math.abs(ir.left+ir.width/2-c);if(dd<bd){bd=dd;best=i}});
+    cur=best;[].forEach.call(dots.children,function(d,i){d.setAttribute('aria-current',i===best?'true':'false')});
+  }
+  var t;strip.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(mark,80)},{passive:true});
+  document.getElementById('prev').addEventListener('click',function(){go(cur-1)});
+  document.getElementById('next').addEventListener('click',function(){go(cur+1)});
+  strip.addEventListener('keydown',function(e){
+    var rtl=html.dir==='rtl';
+    if(e.key==='ArrowRight'){e.preventDefault();go(cur+(rtl?-1:1))}
+    else if(e.key==='ArrowLeft'){e.preventDefault();go(cur+(rtl?1:-1))}
+  });
+  mark();
+})();
+</script>
+</body>
+</html>
