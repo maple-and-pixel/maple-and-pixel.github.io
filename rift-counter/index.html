@@ -334,10 +334,13 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
       })}catch(e){}};
       document.body.appendChild(s);
     }
+    var card=box.parentNode;
     if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){load();io.disconnect()}},{rootMargin:'600px'});
-      io.observe(box);
-    }else load();
+      var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){load();io.disconnect()}},{rootMargin:'600px 0px'});
+      io.observe(card);
+    }
+    // safety net: load anyway once the page is idle
+    window.addEventListener('load',function(){setTimeout(load,2500)});
   })();
   var saved;try{saved=localStorage.getItem('rc-lang')}catch(e){}
   if(saved==='en')set('en');
