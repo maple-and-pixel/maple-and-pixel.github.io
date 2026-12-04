@@ -240,6 +240,23 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
   .phone{width:260px}
   .strip{padding-inline:max(16px,calc(50% - 130px))}
 }
+/* ---------- announcement pill + what's new ---------- */
+.ann-row{display:flex;justify-content:center;padding:14px 0 0}
+.ann{display:inline-block;max-width:100%;padding:7px 16px;border-radius:999px;text-align:center;text-decoration:none;font-size:.88rem;font-weight:700;line-height:1.5;color:var(--gold-hi);background:linear-gradient(180deg,rgba(15,36,64,.92),rgba(12,28,51,.92));border:1px solid rgba(200,170,110,.6);box-shadow:0 0 14px rgba(10,200,185,.28);animation:annGlow 3.6s ease-in-out infinite;transition:border-color .2s,color .2s}
+.ann:hover{border-color:var(--cyan-hi);color:#fff}
+@keyframes annGlow{50%{box-shadow:0 0 22px rgba(10,200,185,.55),0 0 6px rgba(200,170,110,.45);border-color:rgba(94,242,228,.75)}}
+.nw{padding:0 0 40px;margin-top:-20px;scroll-margin-top:12px}
+.nw-card{max-width:760px;margin:0 auto;padding:22px 20px}
+.nw-t{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 18px;font-size:1.2rem;font-weight:800;color:var(--gold)}
+.nw-t b{display:inline-block;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex:none}
+.nw-grid{display:grid;gap:16px;grid-template-columns:1fr}
+.nw-i{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:start}
+.nw-i .ic{grid-row:span 2;width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(10,200,185,.45);background:rgba(10,200,185,.08);transform:rotate(45deg);margin:5px}
+.nw-i .ic svg{transform:rotate(-45deg);width:20px;height:20px;color:var(--cyan-hi)}
+.nw-i h3{margin:0;font-size:1.02rem;font-weight:800;color:var(--gold-hi);overflow-wrap:anywhere}
+.nw-i p{margin:0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+@media (min-width:860px){.nw-grid{grid-template-columns:1fr 1fr;gap:22px 28px}}
+@media (prefers-reduced-motion:reduce){.ann{animation:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .sky i{display:none}
@@ -250,6 +267,7 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <div class="wrap">
+  <div class="ann-row"><a class="ann" href="#new"><span lang="ar">✦ تحديث <bdi dir="ltr">v1.0.2</bdi>: <bdi dir="ltr">Rek'Sai</bdi> + «اقترح لي بطل» باقتراح <bdi dir="ltr">Sora</bdi> ★</span><span lang="en">✦ Update v1.0.2: Rek'Sai + Pick Advisor, Sora's idea ★</span></a></div>
   <header class="top">
     <a class="brand" href="#top"><img src="assets/logo.webp" alt="" width="34" height="34">Rift Counter</a>
     <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
@@ -266,8 +284,36 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
             <span lang="ar">حمّل التطبيق (Android)</span><span lang="en">Download for Android</span>
           </a></span>
-          <div class="meta"><span dir="ltr">v1.0.1 · Android 7+</span><span class="sep">|</span><a href="https://github.com/maple-and-pixel/rift-counter-releases/releases"><span lang="ar">كل الإصدارات</span><span lang="en">All releases</span></a></div>
+          <div class="meta"><span dir="ltr">v1.0.2 · Android 7+</span><span class="sep">|</span><a href="https://github.com/maple-and-pixel/rift-counter-releases/releases"><span lang="ar">كل الإصدارات</span><span lang="en">All releases</span></a></div>
           <div class="dl" id="dl" hidden><span class="dl-n" dir="ltr" id="dl-n"></span> <span lang="ar">تحميل</span><span lang="en">downloads</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="nw" id="new" aria-labelledby="nw-h">
+      <div class="bevel nw-card">
+        <h2 class="nw-t" id="nw-h"><b></b><span lang="ar">ما الجديد في <bdi dir="ltr">v1.0.2</bdi></span><span lang="en">What's New in v1.0.2</span><b></b></h2>
+        <div class="nw-grid">
+          <div class="nw-i">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></div>
+            <h3><span lang="ar">اقترح لي بطل (فكرة <bdi dir="ltr">Sora</bdi> ★)</span><span lang="en">Pick Advisor (Sora's idea ★)</span></h3>
+            <p><span lang="ar">6 اختيارات متنوعة ضد فريق الأعداء</span><span lang="en">6 varied picks against the enemy team</span></p>
+          </div>
+          <div class="nw-i">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/></svg></div>
+            <h3><bdi dir="ltr">Rek'Sai</bdi></h3>
+            <p><span lang="ar">البطل رقم 144</span><span lang="en">Champion #144</span></p>
+          </div>
+          <div class="nw-i">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M9 20V4M15 20v-7M20 20V8"/></svg></div>
+            <h3><span lang="ar">أخبار باتش <bdi dir="ltr">7.3g</bdi> وأسهم ▲▼</span><span lang="en">Patch 7.3g news &amp; ▲▼ arrows</span></h3>
+            <p><span lang="ar">اعرف مين اتقوّى ومين اتضعّف</span><span lang="en">See who got buffed or nerfed</span></p>
+          </div>
+          <div class="nw-i">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3M18 3v4h-4M6 21v-4h4"/></svg></div>
+            <h3><span lang="ar">تحديثات الداتا تلقائياً</span><span lang="en">Automatic patch data updates</span></h3>
+            <p><span lang="ar">بيلدات وإحصائيات جديدة من غير تحميل نسخة جديدة</span><span lang="en">New builds &amp; stats without a new download</span></p>
+          </div>
         </div>
       </div>
     </section>
@@ -301,6 +347,8 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
     <section aria-labelledby="s">
       <h2 class="h2" id="s"><b></b><span lang="ar">لقطات</span><span lang="en">Screenshots</span><b></b></h2>
       <div class="strip" id="strip" tabindex="0" role="region" aria-labelledby="s">
+        <figure class="phone"><div class="scr"><img src="assets/shot-8.webp" width="469" height="1015" loading="lazy" alt="Pick Advisor: enemy lanes, flex tag and varied picks"></div></figure>
+        <figure class="phone"><div class="scr"><img src="assets/shot-9.webp" width="469" height="1015" loading="lazy" alt="Patch 7.3g news with buff, nerf and adjust badges"></div></figure>
         <figure class="phone"><div class="scr"><img src="assets/shot-1.webp" width="600" height="1300" loading="lazy" alt="Counter screen: your champion, enemy team and the counter build"></div></figure>
         <figure class="phone"><div class="scr"><img src="assets/shot-2.webp" width="600" height="1300" loading="lazy" alt="Champion page for Kayn (blue form) with build and runes"></div></figure>
         <figure class="phone"><div class="scr"><img src="assets/shot-3.webp" width="600" height="1299" loading="lazy" alt="Champions grid"></div></figure>
@@ -328,7 +376,7 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
           <span lang="ar">حمّل التطبيق (Android)</span><span lang="en">Download for Android</span>
         </a></span>
-        <div class="meta"><span dir="ltr">v1.0.1 · Android 7+</span><span class="sep">|</span><a href="https://github.com/maple-and-pixel/rift-counter-releases/releases"><span lang="ar">كل الإصدارات</span><span lang="en">All releases</span></a></div>
+        <div class="meta"><span dir="ltr">v1.0.2 · Android 7+</span><span class="sep">|</span><a href="https://github.com/maple-and-pixel/rift-counter-releases/releases"><span lang="ar">كل الإصدارات</span><span lang="en">All releases</span></a></div>
       </div>
     </section>
 
