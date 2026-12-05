@@ -1,0 +1,39 @@
+{
+    "name": "Rift Counter",
+    "short_name": "Rift Counter",
+    "start_url": ".",
+    "lang": "ar",
+    "dir": "rtl",
+    "display": "standalone",
+    "background_color": "#060D1A",
+    "theme_color": "#060D1A",
+    "description": "بيلدات أبطال وايلد ريفت وآيتمات ضد مين",
+    "orientation": "any",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "id": "/rift-counter/ios/",
+    "scope": "."
+}

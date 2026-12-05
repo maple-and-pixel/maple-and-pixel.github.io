@@ -279,14 +279,28 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
       <div>
         <h1 id="t">Rift Counter</h1>
         <p class="tagline"><span lang="ar">البيلد الصح ضد أي فريق، في ثواني</span><span lang="en">The right build against any team, in seconds</span></p>
-        <div class="cta">
-          <span class="btn-wrap"><a class="btn" href="https://github.com/maple-and-pixel/rift-counter-releases/releases/latest/download/RiftCounter.apk">
+        <div class="cta" id="cta-main">
+          <span class="btn-wrap"><a class="btn" id="cta-btn" href="https://github.com/maple-and-pixel/rift-counter-releases/releases/latest/download/RiftCounter.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
             <span lang="ar">حمّل التطبيق (Android)</span><span lang="en">Download for Android</span>
           </a></span>
-          <div class="meta"><span dir="ltr">v1.0.2 · Android 7+</span><span class="sep">|</span><a href="https://github.com/maple-and-pixel/rift-counter-releases/releases"><span lang="ar">كل الإصدارات</span><span lang="en">All releases</span></a></div>
+          <div class="meta" id="cta-meta"><span dir="ltr">v1.0.2 · Android 7+</span><span class="sep">|</span><a href="https://github.com/maple-and-pixel/rift-counter-releases/releases"><span lang="ar">كل الإصدارات</span><span lang="en">All releases</span></a></div>
           <div class="dl" id="dl" hidden><span class="dl-n" dir="ltr" id="dl-n"></span> <span lang="ar">تحميل</span><span lang="en">downloads</span></div>
         </div>
+        <script>
+        (function(){
+          var isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+          if(!isIOS)return;
+          window.rcIOS=function(b,m){
+            if(!b||!m)return;
+            b.href='/rift-counter/ios/';
+            b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span lang="ar">افتح نسخة الآيفون (<bdi dir="ltr">iOS</bdi>)</span><span lang="en">Launch for iPhone (iOS)</span>';
+            m.innerHTML='<span lang="ar"><bdi dir="ltr">iOS · v1.0.2</bdi> · بناءً على طلب <bdi dir="ltr">Eren y</bdi></span><span lang="en">iOS · v1.0.2 · Requested by Eren y</span>';
+          };
+          window.rcIOS(document.getElementById('cta-btn'),document.getElementById('cta-meta'));
+          var d=document.getElementById('dl');if(d)d.style.display='none';
+        })();
+        </script>
       </div>
     </section>
 
@@ -371,12 +385,13 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
         <li class="bevel"><span lang="ar">اسمح بالتثبيت من المصدر ده</span><span lang="en">Allow installs from this source</span></li>
         <li class="bevel"><span lang="ar">افتح التطبيق</span><span lang="en">Open the app</span></li>
       </ol>
-      <div class="cta" style="margin-top:24px;align-items:center">
-        <span class="btn-wrap"><a class="btn" href="https://github.com/maple-and-pixel/rift-counter-releases/releases/latest/download/RiftCounter.apk">
+      <div class="cta" id="cta-bottom" style="margin-top:24px;align-items:center">
+        <span class="btn-wrap"><a class="btn" id="cta-btn2" href="https://github.com/maple-and-pixel/rift-counter-releases/releases/latest/download/RiftCounter.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
           <span lang="ar">حمّل التطبيق (Android)</span><span lang="en">Download for Android</span>
         </a></span>
-        <div class="meta"><span dir="ltr">v1.0.2 · Android 7+</span><span class="sep">|</span><a href="https://github.com/maple-and-pixel/rift-counter-releases/releases"><span lang="ar">كل الإصدارات</span><span lang="en">All releases</span></a></div>
+        <div class="meta" id="cta-meta2"><span dir="ltr">v1.0.2 · Android 7+</span><span class="sep">|</span><a href="https://github.com/maple-and-pixel/rift-counter-releases/releases"><span lang="ar">كل الإصدارات</span><span lang="en">All releases</span></a></div>
+        <script>if(window.rcIOS)window.rcIOS(document.getElementById('cta-btn2'),document.getElementById('cta-meta2'));</script>
       </div>
     </section>
 
