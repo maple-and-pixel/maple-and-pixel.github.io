@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script>if (/Android/i.test(navigator.userAgent)) window.location.replace('/rift-counter/');</script>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/rift-counter/ios/">
+
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="بيلدات أبطال وايلد ريفت وآيتمات ضد مين">
+
+  <!--
+    Uncomment the tag below to lay the app out underneath the parts of the
+    screen that the device obstructs, such as a display cutout, the rounded
+    corners of the screen, or a home indicator.
+
+    Without it, the browser keeps the app clear of them, and `SafeArea` and
+    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
+    screen, and it is up to the app to keep its own content out of the way,
+    which is what `SafeArea` is for.
+  -->
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060D1A">
+
+  <!-- iOS: Add to Home Screen opens full screen -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Rift Counter">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Rift Counter</title>
+  <style>html, body { background: #060D1A; margin: 0; }
+  #rc-ib{position:fixed;left:10px;right:10px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:10px;padding:1px;background:linear-gradient(180deg,#F0E6D2,#C8AA6E 50%,#785A28);font:600 13px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:#F0E6D2;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+  #rc-ib>div{flex:1;display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(180deg,#0E1D33,#060D1A);clip-path:inherit}
+  #rc-ib b{color:#0AC8B9;font-weight:800}
+  #rc-ib span{flex:1}
+  #rc-ib button{flex:none;width:32px;height:32px;border:0;background:none;color:#C8AA6E;font-size:22px;line-height:1;cursor:pointer}</style>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+  (function(){
+    try{
+      var ua=navigator.userAgent,q=(location.search.match(/[?&]banner=(safari|inapp)/)||[])[1];
+      var isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+      var KEY='rc_install_banner_closed',closed=false;
+      try{closed=localStorage.getItem(KEY)==='1'}catch(e){}
+      var installed=!!navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+      var inapp=q?q==='inapp':/FBAN|FBAV|FBIOS|Instagram|WhatsApp|CriOS|FxiOS|EdgiOS|Line\//i.test(ua);
+      if(!q&&!(isIOS&&!installed&&!closed))return;
+      var seen=function(){try{return localStorage.getItem('flutter.tour_seen')==='true'}catch(e){return true}};
+      var show=function(){
+      var en=false;
+      try{en=/en/.test(localStorage.getItem('flutter.locale')||'')}catch(e){}
+      var txt=inapp?(en?'Open this link in Safari to install it on your Home Screen':'افتح الرابط في Safari عشان تثبّته على شاشتك الرئيسية')
+        :(en?'To install as an app: tap Share (<b>&#8679;</b>) &rarr; Add to Home Screen':'للتثبيت كتطبيق: اضغط زر المشاركة (<b>&#8679;</b>) &larr; إضافة إلى الشاشة الرئيسية');
+      var el=document.createElement('div');
+      el.id='rc-ib';el.dir=en?'ltr':'rtl';
+      el.innerHTML='<div><span>'+txt+'</span><button type="button" aria-label="'+(en?'Close':'إغلاق')+'">&times;</button></div>';
+      el.querySelector('button').onclick=function(){el.remove();try{localStorage.setItem(KEY,'1')}catch(e){}};
+      document.body.appendChild(el);
+      };
+      if(q||seen()){show();return}
+      var iv=setInterval(function(){
+        var c=false;try{c=localStorage.getItem(KEY)==='1'}catch(e){}
+        if(c){clearInterval(iv);return}
+        if(seen()){clearInterval(iv);show()}
+      },1500);
+    }catch(e){}
+  })();
+  </script>
+</body>
+</html>
