@@ -67,6 +67,22 @@ html{overflow-x:clip}
 .fb-msg.ok{color:var(--cyan-hi);font-weight:700}
 .fb-msg.err{color:#ff8a8a}
 .dl-n{color:var(--gold-hi);font-weight:700}
+.sp-card{max-width:560px;margin:28px auto 0;padding:22px 22px 20px;text-align:center}
+.sp-t{margin:0 0 8px;font-size:1.1rem;color:var(--gold-hi)}
+.sp-p{margin:0 0 16px;color:var(--muted);font-size:.95rem;line-height:1.7}
+.sp-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:stretch}
+.sp-row>*{flex:1 1 220px;min-width:0}
+.sp-row .btn-wrap{display:block}
+.sp-row .btn{width:100%;min-height:48px;padding:6px 16px;font-size:1rem;text-align:center;box-sizing:border-box}
+.sp-alt{min-height:48px;box-sizing:border-box;background:rgba(10,25,47,.6);border:1px solid rgba(200,170,110,.45);color:var(--gold);padding:6px 16px;border-radius:6px;font:inherit;font-weight:700;cursor:pointer;transition:border-color .15s,color .15s}
+.sp-alt:hover{border-color:var(--gold);color:var(--gold-hi)}
+.sp-alt:focus-visible,.sp-copy:focus-visible{outline:2px solid var(--cyan-hi);outline-offset:2px}
+.sp-pay{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.sp-pay[hidden]{display:none}
+.sp-pay code{overflow-wrap:anywhere;word-break:break-all;min-width:0;max-width:100%;padding:8px 12px;border:1px solid rgba(200,170,110,.35);border-radius:6px;background:rgba(10,25,47,.55);color:var(--cyan-hi);font-size:.95rem;user-select:all}
+.sp-copy{min-height:44px;min-width:44px;box-sizing:border-box;background:transparent;border:1px solid rgba(200,170,110,.5);color:var(--gold);padding:6px 16px;border-radius:999px;font:inherit;cursor:pointer}
+.sp-copy:hover{border-color:var(--gold);color:var(--gold-hi)}
+@media (max-width:420px){.sp-row>*{flex-basis:100%}.sp-card{padding:20px 14px 18px}}
 :root{
   --bg0:#060D1A; --bg1:#0A192F; --panel:#0C1C33; --panel2:#0F2440;
   --gold:#C8AA6E; --gold-hi:#F0E6D2; --gold-lo:#785A28;
@@ -463,6 +479,19 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
 
   <p class="discord"><a href="https://discord.gg/ayAEQ3M6r" target="_blank" rel="noopener"><span lang="ar">انضم لسيرفر الديسكورد — مجتمع Rift Counter</span><span lang="en">Join the Discord server — Rift Counter community</span></a></p>
 
+  <aside class="bevel sp-card" id="sp-card">
+    <h3 class="sp-t"><span lang="ar">☕ ادعم استمرار <bdi dir="ltr">Rift Counter</bdi> (اختياري)</span><span lang="en">☕ Support Rift Counter (optional)</span></h3>
+    <p class="sp-p"><span lang="ar"><bdi dir="ltr">Rift Counter</bdi> مشروع مستقل من <bdi dir="ltr">Maple &amp; Pixel</bdi>، ودعمك الاختياري بيساعدنا نغطي تكاليف السيرفرات والـ AI ونطوّر تحديثات أسرع — بدون أي مميزات مدفوعة أو قيود.</span><span lang="en">Rift Counter is an independent Maple &amp; Pixel project. Optional support helps cover server and AI costs and ship updates faster — no paid features, no limits.</span></p>
+    <div class="sp-row">
+      <span class="btn-wrap"><a class="btn alt" href="https://ko-fi.com/mapleandpixel" target="_blank" rel="noopener noreferrer"><span lang="ar">☕ دعم عبر <bdi dir="ltr">Ko-fi</bdi> (بطاقة / <bdi dir="ltr">PayPal</bdi>)</span><span lang="en">☕ Support via Ko-fi (card / PayPal)</span></a></span>
+      <button class="sp-alt" type="button" id="sp-ip" aria-expanded="false" aria-controls="sp-pay"><span lang="ar">🇪🇬 داخل مصر (<bdi dir="ltr">InstaPay</bdi>)</span><span lang="en">🇪🇬 In Egypt (InstaPay)</span></button>
+    </div>
+    <div class="sp-pay" id="sp-pay" hidden>
+      <code dir="ltr" id="sp-addr">medhat_elgwaely@instapay</code>
+      <button class="sp-copy" type="button" id="sp-copy"><span lang="ar">نسخ</span><span lang="en">Copy</span></button>
+    </div>
+  </aside>
+
   <footer>
     <p class="legal-en" lang="en-x-legal" dir="ltr">Rift Counter isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
     <p lang="ar">تطبيق Rift Counter غير معتمد من Riot Games ولا يعبّر عن آراء Riot Games أو أي حد مشارك رسمياً في إنتاج أو إدارة ممتلكات Riot Games. Riot Games وكل الممتلكات المرتبطة بيها علامات تجارية أو علامات تجارية مسجّلة لشركة Riot Games, Inc.</p>
@@ -489,6 +518,27 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
 
 <script>
 (function(){
+  var ip=document.getElementById('sp-ip'),pay=document.getElementById('sp-pay'),cp=document.getElementById('sp-copy'),ad=document.getElementById('sp-addr'),tm;
+  if(ip&&pay&&cp&&ad){
+    ip.addEventListener('click',function(){var o=pay.hidden;pay.hidden=!o;ip.setAttribute('aria-expanded',o?'true':'false')});
+    var ok=function(){
+      var h=document.documentElement.getAttribute('lang')==='en'?'✓ Copied':'✓ تم النسخ';
+      var s=cp.innerHTML;if(!cp.getAttribute('data-o'))cp.setAttribute('data-o',s);
+      cp.textContent=h;clearTimeout(tm);
+      tm=setTimeout(function(){cp.innerHTML=cp.getAttribute('data-o')},2000);
+    };
+    var sel=function(){var r=document.createRange();r.selectNodeContents(ad);var g=window.getSelection();g.removeAllRanges();g.addRange(r)};
+    var fb=function(){
+      var t=document.createElement('textarea');t.value=ad.textContent;t.setAttribute('readonly','');
+      t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();
+      var d=false;try{d=document.execCommand('copy')}catch(e){}
+      document.body.removeChild(t);
+      if(d)ok();else sel();
+    };
+    cp.addEventListener('click',function(){
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(ad.textContent).then(ok,fb)}else fb();
+    });
+  }
   var html=document.documentElement,btn=document.getElementById('lang');
   var T={ar:'Rift Counter — البيلد الصح ضد أي فريق',en:'Rift Counter — The right build against any team'};
   function set(l){
