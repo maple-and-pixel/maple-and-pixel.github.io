@@ -1,0 +1,1388 @@
+{
+ "version": 2,
+ "weapons": {
+  "aatrox": {
+   "path": "models/aatrox.glb",
+   "kb": 275,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "darius": {
+   "path": "models/darius.glb",
+   "kb": 334,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "yasuo": {
+   "path": "models/yasuo.glb",
+   "kb": 196,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "garen": {
+   "path": "models/garen.glb",
+   "kb": 289,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "viego": {
+   "path": "models/viego.glb",
+   "kb": 260,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "jinx": {
+   "path": "models/jinx.glb",
+   "kb": 490,
+   "tris": 24985,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "thresh": {
+   "path": "models/thresh.glb",
+   "kb": 480,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "ekko": {
+   "path": "models/ekko.glb",
+   "kb": 566,
+   "tris": 24997,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "pantheon": {
+   "path": "models/pantheon.glb",
+   "kb": 306,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "kayn": {
+   "path": "models/kayn.glb",
+   "kb": 146,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "mordekaiser": {
+   "path": "models/mordekaiser.glb",
+   "kb": 186,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "lux": {
+   "path": "models/lux.glb",
+   "kb": 163,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "fiora": {
+   "path": "models/fiora.glb",
+   "kb": 160,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "braum": {
+   "path": "models/braum.glb",
+   "kb": 237,
+   "tris": 24998,
+   "type": "single",
+   "source": "projection"
+  },
+  "akali": {
+   "path": "models/akali.glb",
+   "kb": 138,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "katarina": {
+   "path": "models/katarina.glb",
+   "kb": 186,
+   "tris": 30000,
+   "type": "dual_x",
+   "source": "projection"
+  },
+  "riven": {
+   "path": "models/riven.glb",
+   "kb": 162,
+   "tris": 24998,
+   "type": "single",
+   "source": "projection"
+  },
+  "jayce": {
+   "path": "models/jayce.glb",
+   "kb": 176,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "caitlyn": {
+   "path": "models/caitlyn.glb",
+   "kb": 172,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "nautilus": {
+   "path": "models/nautilus.glb",
+   "kb": 238,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "pyke": {
+   "path": "models/pyke.glb",
+   "kb": 260,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "tryndamere": {
+   "path": "models/tryndamere.glb",
+   "kb": 245,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "ashe": {
+   "path": "models/ashe.glb",
+   "kb": 266,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "irelia": {
+   "path": "models/irelia.glb",
+   "kb": 425,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "vi": {
+   "path": "models/vi.glb",
+   "kb": 817,
+   "tris": 29992,
+   "type": "dual_pair",
+   "source": "tripo_color"
+  },
+  "nasus": {
+   "path": "models/nasus.glb",
+   "kb": 317,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "diana": {
+   "path": "models/diana.glb",
+   "kb": 292,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "leona": {
+   "path": "models/leona.glb",
+   "kb": 285,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "jax": {
+   "path": "models/jax.glb",
+   "kb": 416,
+   "tris": 25000,
+   "type": "single",
+   "source": "tripo_color"
+  },
+  "yone": {
+   "path": "models/yone.glb",
+   "kb": 180,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "zed": {
+   "path": "models/zed.glb",
+   "kb": 243,
+   "tris": 30000,
+   "type": "dual_pair",
+   "source": "projection"
+  },
+  "jhin": {
+   "path": "models/jhin.glb",
+   "kb": 190,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "graves": {
+   "path": "models/graves.glb",
+   "kb": 172,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "draven": {
+   "path": "models/draven.glb",
+   "kb": 193,
+   "tris": 30000,
+   "type": "dual_x",
+   "source": "projection"
+  },
+  "ezreal": {
+   "path": "models/ezreal.glb",
+   "kb": 219,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "kassadin": {
+   "path": "models/kassadin.glb",
+   "kb": 195,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "renekton": {
+   "path": "models/renekton.glb",
+   "kb": 166,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "ornn": {
+   "path": "models/ornn.glb",
+   "kb": 176,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "senna": {
+   "path": "models/senna.glb",
+   "kb": 187,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "lucian": {
+   "path": "models/lucian.glb",
+   "kb": 236,
+   "tris": 30000,
+   "type": "dual_pair",
+   "source": "projection"
+  },
+  "miss-fortune": {
+   "path": "models/miss-fortune.glb",
+   "kb": 218,
+   "tris": 30000,
+   "type": "dual_pair",
+   "source": "projection"
+  },
+  "samira": {
+   "path": "models/samira.glb",
+   "kb": 175,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "master-yi": {
+   "path": "models/master-yi.glb",
+   "kb": 164,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "olaf": {
+   "path": "models/olaf.glb",
+   "kb": 197,
+   "tris": 30000,
+   "type": "dual_x",
+   "source": "projection"
+  },
+  "tristana": {
+   "path": "models/tristana.glb",
+   "kb": 182,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "poppy": {
+   "path": "models/poppy.glb",
+   "kb": 179,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "hecarim": {
+   "path": "models/hecarim.glb",
+   "kb": 168,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "shen": {
+   "path": "models/shen.glb",
+   "kb": 162,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "wukong": {
+   "path": "models/wukong.glb",
+   "kb": 207,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "vayne": {
+   "path": "models/vayne.glb",
+   "kb": 192,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "varus": {
+   "path": "models/varus.glb",
+   "kb": 175,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "gwen": {
+   "path": "models/gwen.glb",
+   "kb": 181,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "jarvan-iv": {
+   "path": "models/jarvan-iv.glb",
+   "kb": 178,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "xin-zhao": {
+   "path": "models/xin-zhao.glb",
+   "kb": 175,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "talon": {
+   "path": "models/talon.glb",
+   "kb": 191,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "kaisa": {
+   "path": "models/kaisa.glb",
+   "kb": 238,
+   "tris": 30000,
+   "type": "dual_pair",
+   "source": "projection"
+  },
+  "kalista": {
+   "path": "models/kalista.glb",
+   "kb": 181,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "sion": {
+   "path": "models/sion.glb",
+   "kb": 166,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "fizz": {
+   "path": "models/fizz.glb",
+   "kb": 169,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "nami": {
+   "path": "models/nami.glb",
+   "kb": 188,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "soraka": {
+   "path": "models/soraka.glb",
+   "kb": 173,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "veigar": {
+   "path": "models/veigar.glb",
+   "kb": 182,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "viktor": {
+   "path": "models/viktor.glb",
+   "kb": 187,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "urgot": {
+   "path": "models/urgot.glb",
+   "kb": 206,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "sivir": {
+   "path": "models/sivir.glb",
+   "kb": 194,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "camille": {
+   "path": "models/camille.glb",
+   "kb": 251,
+   "tris": 30000,
+   "type": "dual_pair",
+   "source": "projection"
+  },
+  "fiddlesticks": {
+   "path": "models/fiddlesticks.glb",
+   "kb": 169,
+   "tris": 24998,
+   "type": "single",
+   "source": "projection"
+  },
+  "kindred": {
+   "path": "models/kindred.glb",
+   "kb": 164,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "ksante": {
+   "path": "models/ksante.glb",
+   "kb": 219,
+   "tris": 30000,
+   "type": "dual_pair",
+   "source": "projection"
+  },
+  "sylas": {
+   "path": "models/sylas.glb",
+   "kb": 185,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "rell": {
+   "path": "models/rell.glb",
+   "kb": 153,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "nocturne": {
+   "path": "models/nocturne.glb",
+   "kb": 188,
+   "tris": 30000,
+   "type": "dual_pair",
+   "source": "projection"
+  },
+  "nidalee": {
+   "path": "models/nidalee.glb",
+   "kb": 147,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "ryze": {
+   "path": "models/ryze.glb",
+   "kb": 176,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "hwei": {
+   "path": "models/hwei.glb",
+   "kb": 138,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "kennen": {
+   "path": "models/kennen.glb",
+   "kb": 165,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "twitch": {
+   "path": "models/twitch.glb",
+   "kb": 197,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "lissandra": {
+   "path": "models/lissandra.glb",
+   "kb": 165,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "aurora": {
+   "path": "models/aurora.glb",
+   "kb": 161,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "mel": {
+   "path": "models/mel.glb",
+   "kb": 175,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "norra": {
+   "path": "models/norra.glb",
+   "kb": 185,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "zoe": {
+   "path": "models/zoe.glb",
+   "kb": 157,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "vex": {
+   "path": "models/vex.glb",
+   "kb": 182,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "taliyah": {
+   "path": "models/taliyah.glb",
+   "kb": 168,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "rumble": {
+   "path": "models/rumble.glb",
+   "kb": 205,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "rakan": {
+   "path": "models/rakan.glb",
+   "kb": 179,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "nunu-and-willump": {
+   "path": "models/nunu-and-willump.glb",
+   "kb": 178,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "alistar": {
+   "path": "models/alistar.glb",
+   "kb": 183,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "amumu": {
+   "path": "models/amumu.glb",
+   "kb": 189,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "aurelion-sol": {
+   "path": "models/aurelion-sol.glb",
+   "kb": 228,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "brand": {
+   "path": "models/brand.glb",
+   "kb": 169,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "chogath": {
+   "path": "models/chogath.glb",
+   "kb": 184,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "corki": {
+   "path": "models/corki.glb",
+   "kb": 211,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "galio": {
+   "path": "models/galio.glb",
+   "kb": 190,
+   "tris": 24998,
+   "type": "single",
+   "source": "projection"
+  },
+  "gnar": {
+   "path": "models/gnar.glb",
+   "kb": 173,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "khazix": {
+   "path": "models/khazix.glb",
+   "kb": 168,
+   "tris": 30000,
+   "type": "dual_pair",
+   "source": "projection"
+  },
+  "kogmaw": {
+   "path": "models/kogmaw.glb",
+   "kb": 195,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "lee-sin": {
+   "path": "models/lee-sin.glb",
+   "kb": 211,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "malphite": {
+   "path": "models/malphite.glb",
+   "kb": 200,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "maokai": {
+   "path": "models/maokai.glb",
+   "kb": 188,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "morgana": {
+   "path": "models/morgana.glb",
+   "kb": 203,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "rammus": {
+   "path": "models/rammus.glb",
+   "kb": 196,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "reksai": {
+   "path": "models/reksai.glb",
+   "kb": 183,
+   "tris": 24998,
+   "type": "single",
+   "source": "projection"
+  },
+  "shyvana": {
+   "path": "models/shyvana.glb",
+   "kb": 241,
+   "tris": 30000,
+   "type": "dual_pair",
+   "source": "projection"
+  },
+  "skarner": {
+   "path": "models/skarner.glb",
+   "kb": 185,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "smolder": {
+   "path": "models/smolder.glb",
+   "kb": 188,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "annie": {
+   "path": "models/annie.glb",
+   "kb": 192,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "swain": {
+   "path": "models/swain.glb",
+   "kb": 214,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "velkoz": {
+   "path": "models/velkoz.glb",
+   "kb": 184,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "vladimir": {
+   "path": "models/vladimir.glb",
+   "kb": 187,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "volibear": {
+   "path": "models/volibear.glb",
+   "kb": 179,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "warwick": {
+   "path": "models/warwick.glb",
+   "kb": 240,
+   "tris": 30000,
+   "type": "dual_pair",
+   "source": "projection"
+  },
+  "zyra": {
+   "path": "models/zyra.glb",
+   "kb": 222,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "yunara": {
+   "path": "models/yunara.glb",
+   "kb": 173,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "rengar": {
+   "path": "models/rengar.glb",
+   "kb": 152,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "akshan": {
+   "path": "models/akshan.glb",
+   "kb": 171,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "teemo": {
+   "path": "models/teemo.glb",
+   "kb": 183,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "twisted-fate": {
+   "path": "models/twisted-fate.glb",
+   "kb": 206,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "ahri": {
+   "path": "models/ahri.glb",
+   "kb": 217,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "syndra": {
+   "path": "models/syndra.glb",
+   "kb": 212,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "kayle": {
+   "path": "models/kayle.glb",
+   "kb": 161,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "lillia": {
+   "path": "models/lillia.glb",
+   "kb": 190,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "janna": {
+   "path": "models/janna.glb",
+   "kb": 151,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "lulu": {
+   "path": "models/lulu.glb",
+   "kb": 152,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "sona": {
+   "path": "models/sona.glb",
+   "kb": 195,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "seraphine": {
+   "path": "models/seraphine.glb",
+   "kb": 195,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "yuumi": {
+   "path": "models/yuumi.glb",
+   "kb": 221,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "zilean": {
+   "path": "models/zilean.glb",
+   "kb": 232,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "heimerdinger": {
+   "path": "models/heimerdinger.glb",
+   "kb": 171,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "xayah": {
+   "path": "models/xayah.glb",
+   "kb": 167,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "evelynn": {
+   "path": "models/evelynn.glb",
+   "kb": 160,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "karma": {
+   "path": "models/karma.glb",
+   "kb": 225,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "orianna": {
+   "path": "models/orianna.glb",
+   "kb": 241,
+   "tris": 24998,
+   "type": "single",
+   "source": "projection"
+  },
+  "ziggs": {
+   "path": "models/ziggs.glb",
+   "kb": 176,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "gragas": {
+   "path": "models/gragas.glb",
+   "kb": 207,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "singed": {
+   "path": "models/singed.glb",
+   "kb": 198,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "dr-mundo": {
+   "path": "models/dr-mundo.glb",
+   "kb": 138,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "sett": {
+   "path": "models/sett.glb",
+   "kb": 212,
+   "tris": 30000,
+   "type": "dual_pair",
+   "source": "projection"
+  },
+  "blitzcrank": {
+   "path": "models/blitzcrank.glb",
+   "kb": 214,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "bard": {
+   "path": "models/bard.glb",
+   "kb": 182,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "milio": {
+   "path": "models/milio.glb",
+   "kb": 210,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "nilah": {
+   "path": "models/nilah.glb",
+   "kb": 179,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "zeri": {
+   "path": "models/zeri.glb",
+   "kb": 180,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "ambessa": {
+   "path": "models/ambessa.glb",
+   "kb": 169,
+   "tris": 30000,
+   "type": "dual_pair",
+   "source": "projection"
+  }
+ },
+ "regions": {
+  "freljord": {
+   "path": "models/regions/freljord.glb",
+   "kb": 192,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "demacia": {
+   "path": "models/regions/demacia.glb",
+   "kb": 193,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "noxus": {
+   "path": "models/regions/noxus.glb",
+   "kb": 178,
+   "tris": 24998,
+   "type": "single",
+   "source": "projection"
+  },
+  "piltover": {
+   "path": "models/regions/piltover.glb",
+   "kb": 208,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "zaun": {
+   "path": "models/regions/zaun.glb",
+   "kb": 202,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "ionia": {
+   "path": "models/regions/ionia.glb",
+   "kb": 188,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "shurima": {
+   "path": "models/regions/shurima.glb",
+   "kb": 204,
+   "tris": 24998,
+   "type": "single",
+   "source": "projection"
+  },
+  "targon": {
+   "path": "models/regions/targon.glb",
+   "kb": 200,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "ixtal": {
+   "path": "models/regions/ixtal.glb",
+   "kb": 236,
+   "tris": 24998,
+   "type": "single",
+   "source": "projection"
+  },
+  "bilgewater": {
+   "path": "models/regions/bilgewater.glb",
+   "kb": 224,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "shadow_isles": {
+   "path": "models/regions/shadow_isles.glb",
+   "kb": 194,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "bandle_city": {
+   "path": "models/regions/bandle_city.glb",
+   "kb": 207,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "void": {
+   "path": "models/regions/void.glb",
+   "kb": 179,
+   "tris": 24998,
+   "type": "single",
+   "source": "projection"
+  },
+  "runeterra": {
+   "path": "models/regions/runeterra.glb",
+   "kb": 210,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  },
+  "rift_counter": {
+   "path": "models/regions/rift_counter.glb",
+   "kb": 177,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection"
+  }
+ },
+ "ui": {
+  "ui_compass": {
+   "path": "models/ui/ui_compass.glb",
+   "kb": 208,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ui/ui_compass.webp"
+  },
+  "ui_search": {
+   "path": "models/ui/ui_search.glb",
+   "kb": 163,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ui/ui_search.webp"
+  },
+  "ui_scroll": {
+   "path": "models/ui/ui_scroll.glb",
+   "kb": 172,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ui/ui_scroll.webp"
+  },
+  "ui_loyalty_shield": {
+   "path": "models/ui/ui_loyalty_shield.glb",
+   "kb": 179,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ui/ui_loyalty_shield.webp"
+  },
+  "ui_build_anvil": {
+   "path": "models/ui/ui_build_anvil.glb",
+   "kb": 190,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ui/ui_build_anvil.webp"
+  },
+  "ui_crown": {
+   "path": "models/ui/ui_crown.glb",
+   "kb": 202,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ui/ui_crown.webp"
+  },
+  "ui_cube_3d": {
+   "path": "models/ui/ui_cube_3d.glb",
+   "kb": 205,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ui/ui_cube_3d.webp"
+  },
+  "ui_relations_link": {
+   "path": "models/ui/ui_relations_link.glb",
+   "kb": 193,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ui/ui_relations_link.webp"
+  },
+  "ui_globe_lang": {
+   "path": "models/ui/ui_globe_lang.glb",
+   "kb": 222,
+   "tris": 24998,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ui/ui_globe_lang.webp"
+  },
+  "ui_share_beacon": {
+   "path": "models/ui/ui_share_beacon.glb",
+   "kb": 202,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ui/ui_share_beacon.webp"
+  },
+  "ui_download_chest": {
+   "path": "models/ui/ui_download_chest.glb",
+   "kb": 225,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ui/ui_download_chest.webp"
+  },
+  "ui_lore_crystal": {
+   "path": "models/ui/ui_lore_crystal.glb",
+   "kb": 176,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ui/ui_lore_crystal.webp"
+  },
+  "ui_poro_mascot": {
+   "path": "models/ui/ui_poro_mascot.glb",
+   "kb": 170,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ui/ui_poro_mascot.webp"
+  }
+ },
+ "ranks": {
+  "rank_iron": {
+   "path": "models/ranks/rank_iron.glb",
+   "kb": 189,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/rank_iron.webp"
+  },
+  "rank_bronze": {
+   "path": "models/ranks/rank_bronze.glb",
+   "kb": 201,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/rank_bronze.webp"
+  },
+  "rank_silver": {
+   "path": "models/ranks/rank_silver.glb",
+   "kb": 197,
+   "tris": 24998,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/rank_silver.webp"
+  },
+  "rank_gold": {
+   "path": "models/ranks/rank_gold.glb",
+   "kb": 203,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/rank_gold.webp"
+  },
+  "rank_platinum": {
+   "path": "models/ranks/rank_platinum.glb",
+   "kb": 208,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/rank_platinum.webp"
+  },
+  "rank_emerald": {
+   "path": "models/ranks/rank_emerald.glb",
+   "kb": 225,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/rank_emerald.webp"
+  },
+  "rank_diamond": {
+   "path": "models/ranks/rank_diamond.glb",
+   "kb": 228,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/rank_diamond.webp"
+  },
+  "rank_master": {
+   "path": "models/ranks/rank_master.glb",
+   "kb": 234,
+   "tris": 24998,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/rank_master.webp"
+  },
+  "rank_grandmaster": {
+   "path": "models/ranks/rank_grandmaster.glb",
+   "kb": 237,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/rank_grandmaster.webp"
+  },
+  "rank_challenger": {
+   "path": "models/ranks/rank_challenger.glb",
+   "kb": 248,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/rank_challenger.webp"
+  },
+  "rank_sovereign": {
+   "path": "models/ranks/rank_sovereign.glb",
+   "kb": 264,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/rank_sovereign.webp"
+  },
+  "leg_warrior": {
+   "path": "models/ranks/leg_warrior.glb",
+   "kb": 203,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/leg_warrior.webp"
+  },
+  "leg_commander": {
+   "path": "models/ranks/leg_commander.glb",
+   "kb": 217,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/leg_commander.webp"
+  },
+  "leg_guardian": {
+   "path": "models/ranks/leg_guardian.glb",
+   "kb": 211,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/leg_guardian.webp"
+  },
+  "leg_vanquisher": {
+   "path": "models/ranks/leg_vanquisher.glb",
+   "kb": 216,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/leg_vanquisher.webp"
+  },
+  "leg_immortal": {
+   "path": "models/ranks/leg_immortal.glb",
+   "kb": 236,
+   "tris": 24999,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/leg_immortal.webp"
+  },
+  "leg_legend": {
+   "path": "models/ranks/leg_legend.glb",
+   "kb": 247,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/leg_legend.webp"
+  },
+  "trophy_baron": {
+   "path": "models/ranks/trophy_baron.glb",
+   "kb": 187,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/trophy_baron.webp"
+  },
+  "trophy_elder_dragon": {
+   "path": "models/ranks/trophy_elder_dragon.glb",
+   "kb": 211,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/trophy_elder_dragon.webp"
+  },
+  "trophy_rift_herald": {
+   "path": "models/ranks/trophy_rift_herald.glb",
+   "kb": 182,
+   "tris": 25000,
+   "type": "single",
+   "source": "projection",
+   "icon": "assets/ranks/trophy_rift_herald.webp"
+  }
+ }
+}

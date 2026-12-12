@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أساطير الريفت — عالم رونتيرا</title>
+<meta name="description" content="أساطير الريفت: خريطة رونتيرا وممالكها وملاحمها وحكايات أبطال Wild Rift. Rift Legends — the world of Runeterra, its regions, sagas and champions.">
+<meta name="theme-color" content="#070B12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="أساطير الريفت — Rift Legends">
+<meta property="og:description" content="عالم رونتيرا: الممالك والملاحم والأبطال · The world of Runeterra: regions, sagas and champions">
+<meta property="og:image" content="../assets/logo.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261213">
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"></div>
+<canvas id="ambient" aria-hidden="true"></canvas>
+<div class="readbar" id="readbar" hidden><i></i></div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#home">
+      <img src="assets/logo_rift_counter.webp" alt="" width="36" height="36">
+      <span class="logo-t">
+        <b class="L-ar">أساطير الريفت</b><b class="L-en">Rift Legends</b>
+        <small class="L-ar">منصة رواية قصص رونتيرا</small><small class="L-en">Tales of Runeterra</small>
+      </span>
+    </a>
+    <nav class="links" id="links" aria-label="الأقسام">
+      <a href="#map" data-nav="map"><img src="assets/ui/ui_compass.webp" alt="" width="22" height="22"><span class="L-ar">الخريطة</span><span class="L-en">Map</span></a>
+      <a href="#sagas" data-nav="sagas"><img src="assets/ui/ui_scroll.webp" alt="" width="22" height="22"><span class="L-ar">الملاحم الكبرى</span><span class="L-en">Great Sagas</span></a>
+      <a href="#regions" data-nav="regions"><img src="assets/ui/ui_lore_crystal.webp" alt="" width="22" height="22"><span class="L-ar">الممالك</span><span class="L-en">Regions</span></a>
+      <a href="#champions" data-nav="champions"><img src="assets/ui/ui_build_anvil.webp" alt="" width="22" height="22"><span class="L-ar">الأبطال</span><span class="L-en">Champions</span></a>
+      <a href="#vault" data-nav="vault"><img src="assets/ui/ui_crown.webp" alt="" width="22" height="22"><span class="L-ar">خزنة الرتب</span><span class="L-en">Rank Vault</span></a>
+      <a href="#card" data-nav="card"><img src="assets/ui/ui_loyalty_shield.webp" alt="" width="22" height="22"><span class="L-ar">بطاقة الولاء</span><span class="L-en">Loyalty Card</span></a>
+    </nav>
+    <div class="tools">
+      <div class="search" id="search" role="search">
+        <img src="assets/ui/ui_search.webp" alt="" width="20" height="20">
+        <input id="q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list" aria-label="ابحث عن بطل" placeholder="ابحث عن بطل…">
+        <ul class="q-list" id="q-list" role="listbox" hidden></ul>
+      </div>
+      <button type="button" class="icon-btn" id="q-open" aria-label="بحث"><img src="assets/ui/ui_search.webp" alt="" width="22" height="22"></button>
+      <button type="button" class="lang" id="lang" aria-label="Switch to English"><img src="assets/ui/ui_globe_lang.webp" alt="" width="20" height="20"><span>EN</span></button>
+      <button type="button" class="icon-btn only-m" id="menu" aria-expanded="false" aria-controls="links" aria-label="القائمة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HOME ============ -->
+  <section class="view" id="v-home">
+    <div class="hero">
+      <h1 class="title-orn"><span class="L-ar">أساطير الريفت</span><span class="L-en">Rift Legends</span></h1>
+      <p class="sub"><span class="L-ar">خريطة رونتيرا التفاعلية</span><span class="L-en">The interactive map of Runeterra</span></p>
+    </div>
+
+    <div class="sec" id="sec-map">
+      <div class="map-wrap" id="map-view">
+        <div class="map" id="map">
+          <div class="map-tilt" id="map-tilt">
+            <div class="map-in" id="map-in">
+              <svg class="land" id="land" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="sea" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#0d2547"/><stop offset=".65" stop-color="#081932"/><stop offset="1" stop-color="#040b18"/></radialGradient>
+                  <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3354"/><stop offset="1" stop-color="#11243f"/></linearGradient>
+                  <pattern id="hex" width="28" height="48.5" patternUnits="userSpaceOnUse" patternTransform="scale(.9)">
+                    <path d="M14 0l14 8v16l-14 8L0 24V8z M14 32v16.5" fill="none" stroke="#5EF2E4" stroke-opacity=".06" stroke-width="1"/>
+                  </pattern>
+                  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
+                  <filter id="glowf"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                  <clipPath id="landclip"><use href="#valoran"/><use href="#isthmus"/><use href="#south"/><use href="#ionia"/><use href="#ionia2"/><use href="#bilge"/><use href="#shadow"/></clipPath>
+                </defs>
+                <rect width="1000" height="700" fill="url(#sea)"/>
+                <rect width="1000" height="700" fill="url(#hex)"/>
+                <g fill="none" stroke="#C8AA6E" stroke-opacity=".12" stroke-width="1">
+                  <ellipse cx="560" cy="360" rx="470" ry="320"/><ellipse cx="560" cy="360" rx="330" ry="225" stroke-dasharray="4 8"/>
+                  <path d="M0 350H1000M560 0V700" stroke-dasharray="2 10"/>
+                </g>
+                <g fill="none" stroke="#5EF2E4" stroke-opacity=".18" stroke-width="1.2" stroke-linecap="round">
+                  <path d="M640 120q10-6 20 0t20 0"/><path d="M700 520q10-6 20 0t20 0"/><path d="M90 420q10-6 20 0t20 0"/><path d="M620 300q10-6 20 0t20 0"/><path d="M820 420q10-6 20 0t20 0"/><path d="M300 380q10-6 20 0t20 0"/>
+                </g>
+                <g id="lands" fill="url(#ground)" stroke="#C8AA6E" stroke-width="2" stroke-linejoin="round" filter="url(#glowf)">
+                  <path id="valoran" d="M60 128C78 70 160 44 250 50C320 34 400 30 470 44C540 40 610 60 640 98C664 130 636 160 650 196C662 236 628 262 596 280C566 296 540 306 528 318L470 318C440 300 400 316 350 312C300 320 250 304 205 316C160 326 118 300 92 270C66 244 40 222 62 190C42 170 44 148 60 128Z"/>
+                  <path id="isthmus" d="M470 312L530 312C526 336 516 352 520 372C524 392 512 406 516 428L486 428C490 404 478 388 482 366C486 346 474 330 470 312Z"/>
+                  <path id="south" d="M360 424C420 404 500 410 560 418C640 424 712 452 742 498C770 548 732 600 668 630C590 668 470 682 366 664C270 652 176 624 144 574C120 536 150 494 204 470C254 448 306 436 360 424Z"/>
+                  <path id="ionia" d="M758 146C796 110 860 116 892 156C924 198 906 256 864 288C832 310 790 302 774 262C760 226 738 184 758 146Z"/>
+                  <path id="ionia2" d="M902 300C916 290 936 296 938 314C940 330 924 340 910 334C898 328 894 310 902 300Z"/>
+                  <path id="bilge" d="M740 410C770 394 802 410 797 440C792 466 756 472 742 452C731 436 729 420 740 410Z"/>
+                  <path id="shadow" d="M868 520C900 504 942 520 936 556C930 588 890 598 868 578C852 562 852 536 868 520Z"/>
+                  <circle cx="720" cy="230" r="9"/><circle cx="938" cy="240" r="7"/><circle cx="812" cy="470" r="7"/><circle cx="845" cy="600" r="6"/><circle cx="110" cy="460" r="8"/>
+                </g>
+                <g id="glows" clip-path="url(#landclip)" opacity=".55"></g>
+                <g fill="none" stroke="#C8AA6E" stroke-opacity=".28" stroke-width="1.2" stroke-linecap="round">
+                  <path d="M130 120l18-22 18 22M150 140l14-16 14 16M240 90l16-20 16 20"/>
+                  <path d="M160 600l26-40 26 40M190 610l20-30 20 30M196 552l6-26 6 26"/>
+                  <path d="M600 600c10-16 24-16 30 0M630 570c10-16 24-16 30 0M660 600c10-16 24-16 30 0"/>
+                  <path d="M330 520c30-8 60 8 90 0s60 8 90 0" stroke-dasharray="3 6"/>
+                  <path d="M410 170l20-12 20 12-20 12z M380 210h100"/>
+                </g>
+                <g stroke="#e05cff" fill="none" stroke-linecap="round" filter="url(#glowf)">
+                  <path d="M1000 30L960 58L976 80L938 104L954 128L918 150" stroke-width="3"/>
+                  <path d="M960 58L944 46M938 104L922 96M954 128L972 140" stroke-width="1.6" stroke-opacity=".7"/>
+                </g>
+                <g fill="#9fe8d8" opacity=".25" filter="url(#soft)"><ellipse cx="902" cy="556" rx="70" ry="40"/></g>
+              </svg>
+            </div>
+            <div class="pins" id="pins"></div>
+            <div class="tip" id="tip" hidden></div>
+          </div>
+          <i class="orn o-t" aria-hidden="true"></i><i class="orn o-b" aria-hidden="true"></i><i class="orn o-s" aria-hidden="true"></i><i class="orn o-e" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div class="rcards" id="cards-view" hidden></div>
+    </div>
+
+    <section class="sec" id="sec-sagas" aria-labelledby="h-sagas">
+      <h2 class="sec-h" id="h-sagas"><img src="assets/ui/ui_scroll.webp" alt="" width="34" height="34"><span class="L-ar">الملاحم الكبرى</span><span class="L-en">The Great Sagas</span></h2>
+      <div class="sagas" id="sagas"></div>
+    </section>
+
+    <section class="sec" id="sec-champions" aria-labelledby="h-champs">
+      <h2 class="sec-h" id="h-champs"><img src="assets/ui/ui_build_anvil.webp" alt="" width="34" height="34"><span class="L-ar">الأبطال</span><span class="L-en">Champions</span></h2>
+      <div class="bm-wrap" id="bm-wrap" hidden>
+        <h3 class="mini-h"><span class="L-ar">المحفوظات</span><span class="L-en">Bookmarked</span></h3>
+        <div class="bm" id="bm"></div>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="الممالك"></div>
+      <p class="count" id="g-count"></p>
+      <div class="grid" id="grid"></div>
+    </section>
+  </section>
+
+  <!-- ============ REGION ============ -->
+  <section class="view" id="v-region" hidden>
+    <div class="rv-hero">
+      <img class="pano" id="rv-pano" alt="" width="1600" height="900" sizes="100vw" decoding="async">
+      <div class="rv-in">
+        <div class="rv-text">
+          <nav class="crumbs" id="rv-crumbs" aria-label="breadcrumb"></nav>
+          <h1 class="rv-name" id="rv-name"></h1>
+          <p class="rv-en" id="rv-en"></p>
+          <p class="rv-motto" id="rv-motto"></p>
+          <p class="rv-desc" id="rv-desc"></p>
+          <p class="count" id="rv-count"></p>
+        </div>
+        <div class="medal" id="rv-stage"><div class="medal-glow" aria-hidden="true"></div><div class="mv-box" id="rv-mv"></div></div>
+      </div>
+    </div>
+    <div class="sec rv-list">
+      <div class="grid" id="rv-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ READER ============ -->
+  <section class="view" id="v-reader" hidden>
+    <header class="rd-head">
+      <img class="pano" id="rd-pano" alt="" width="1600" height="900" sizes="100vw" decoding="async">
+      <div class="rd-head-in">
+        <nav class="crumbs" id="rd-crumbs" aria-label="breadcrumb"></nav>
+        <div class="rd-top">
+          <div class="rd-title">
+            <h1 id="rd-saga"></h1>
+            <p id="rd-sub"></p>
+          </div>
+          <ol class="timeline" id="rd-tl"></ol>
+        </div>
+      </div>
+    </header>
+
+    <div class="rd-body">
+      <article class="scroll-card" id="rd-card">
+        <header class="rd-ch">
+          <h2 id="rd-chap"></h2>
+          <p class="rd-who" id="rd-who"></p>
+        </header>
+        <div class="story" id="rd-story"></div>
+        <blockquote class="quote" id="rd-quote">
+          <p class="q1" id="rd-q1"></p>
+          <p class="q2" id="rd-q2"></p>
+          <cite id="rd-cite"></cite>
+        </blockquote>
+        <aside class="why" id="rd-why" hidden><h3 id="rd-why-t"></h3><p id="rd-why-p"></p></aside>
+        <div class="rd-foot">
+          <a class="btn" id="rd-prev" href="#"><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="L-ar">الفصل السابق</span><span class="L-en">Previous chapter</span></a>
+          <div class="prog" id="rd-prog"><div class="bar"><i id="rd-bar"></i></div><span id="rd-pct"></span></div>
+          <div class="rd-tools">
+            <button type="button" class="sq" id="rd-bm" aria-pressed="false" aria-label="حفظ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+            <button type="button" class="sq" id="fs-up" aria-label="تكبير الخط">A+</button>
+            <button type="button" class="sq" id="fs-dn" aria-label="تصغير الخط">A−</button>
+          </div>
+          <a class="btn" id="rd-next" href="#"><span class="L-ar">الفصل التالي</span><span class="L-en">Next chapter</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        </div>
+        <div class="rd-done" id="rd-done" hidden>
+          <a class="btn gold" id="rd-mkcard" href="#card"><img src="assets/ui/ui_loyalty_shield.webp" alt="" width="22" height="22"><span class="L-ar">اصنع بطاقة ولائك</span><span class="L-en">Make your loyalty card</span></a>
+        </div>
+      </article>
+
+      <aside class="stage" id="rd-stage">
+        <div class="stage-mv">
+          <div class="beam" aria-hidden="true"></div>
+          <div class="pedestal" aria-hidden="true"><i></i></div>
+          <div class="mv-box" id="rd-mv"></div>
+        </div>
+        <div class="stage-acts">
+          <button type="button" class="btn gold" id="rd-inspect"><img src="assets/ui/ui_cube_3d.webp" alt="" width="22" height="22"><span class="L-ar">تفحص الأثر</span><span class="L-en">Inspect the relic</span></button>
+          <a class="btn" id="rd-build" href="/rift-counter/ios/"><img src="assets/ui/ui_build_anvil.webp" alt="" width="22" height="22"><span class="L-ar">بيلد البطل في Rift Counter</span><span class="L-en">Champion build in Rift Counter</span></a>
+        </div>
+        <button type="button" class="fs-x" id="fs-x" hidden aria-label="إغلاق">×</button>
+      </aside>
+    </div>
+
+    <section class="more" aria-labelledby="h-more">
+      <h2 class="sec-h small" id="h-more"><img src="assets/ui/ui_relations_link.webp" alt="" width="28" height="28"><span class="L-ar">أكمل القصة</span><span class="L-en">Continue the story</span></h2>
+      <div class="more-cards" id="rd-more"></div>
+    </section>
+  </section>
+
+  <!-- ============ LOYALTY CARD ============ -->
+  <section class="view" id="v-card" hidden>
+    <div class="sec">
+      <h1 class="sec-h"><img src="assets/ui/ui_loyalty_shield.webp" alt="" width="34" height="34"><span class="L-ar">بطاقة الولاء</span><span class="L-en">Loyalty Card</span></h1>
+      <div class="cd-wrap">
+        <form class="cd-ed" id="cd-ed" autocomplete="off" novalidate>
+          <header class="cd-hd">
+            <h2><span class="L-ar">تخصيص بطاقة الولاء</span><span class="L-en">Customise your loyalty card</span></h2>
+            <p><span class="L-ar">البطل · المملكة · المسار · الرتبة</span><span class="L-en">Champion · Kingdom · Lane · Rank</span></p>
+          </header>
+          <div class="cd-f">
+            <div class="cd-srch"><img src="assets/ui/ui_search.webp" alt="" width="20" height="20"><input type="search" id="cd-q" class="cd-in" spellcheck="false" aria-controls="cd-champs"></div>
+            <div class="cd-kfs">
+          <fieldset class="cd-f cd-kf">
+            <legend class="cd-lb"><span class="L-ar">المملكة</span><span class="L-en">Kingdom</span></legend>
+            <div class="cd-pins" id="cd-reg" role="group"></div>
+          </fieldset>
+            </div>
+            <span class="cd-lb" id="cd-champ-lb"><span class="L-ar">اختر البطل</span><span class="L-en">Choose a champion</span> <span class="cd-cnt" id="cd-cnt"></span></span>
+            <div class="cd-champs" id="cd-champs" role="radiogroup" aria-labelledby="cd-champ-lb"></div>
+          </div>
+          <fieldset class="cd-f">
+            <legend class="cd-lb"><span class="L-ar">المسار</span><span class="L-en">Lane</span></legend>
+            <div class="cd-lanes" id="cd-lane"></div>
+          </fieldset>
+          <fieldset class="cd-f">
+            <legend class="cd-lb"><span class="L-ar">الرتبة</span><span class="L-en">Rank</span></legend>
+            <div class="cd-rg" role="group" aria-labelledby="cd-rk-o"><h3 class="cd-sub" id="cd-rk-o"><span class="L-ar">الرتب الرسمية</span><span class="L-en">Official ranks</span></h3><div class="cd-ranks" id="cd-rank-o"></div></div>
+            <div class="cd-rg" role="group" aria-labelledby="cd-rk-l"><h3 class="cd-sub" id="cd-rk-l"><span class="L-ar">الرتب الأسطورية</span><span class="L-en">Legendary ranks</span></h3><div class="cd-ranks" id="cd-rank-l"></div></div>
+          </fieldset>
+          <div class="cd-f">
+            <label for="cd-rid" class="cd-lb"><span class="L-ar">معرّف رايوت</span><span class="L-en">Riot ID</span></label>
+            <input type="text" id="cd-rid" class="cd-in" dir="ltr" maxlength="22" placeholder="Name#TAG" spellcheck="false" autocapitalize="off" aria-describedby="cd-rid-err">
+            <small class="cd-err" id="cd-rid-err" hidden><span class="L-ar">صيغة غير صحيحة</span><span class="L-en">Invalid format</span></small>
+          </div>
+          <label class="cd-chk"><input type="checkbox" id="cd-quote" checked><span class="L-ar">إظهار المقولة</span><span class="L-en">Show quote</span></label>
+          <div class="cd-acts">
+            <button type="button" class="btn gold cd-dl" id="cd-dl"><img src="assets/ui/ui_download_chest.webp" alt="" width="22" height="22"><span class="L-ar">تحميل البطاقة PNG</span><span class="L-en">Download card PNG</span></button>
+            <button type="button" class="btn cd-cp" id="cd-copy"><img src="assets/ui/ui_relations_link.webp" alt="" width="22" height="22"><span class="L-ar">نسخ رابط البطاقة</span><span class="L-en">Copy card link</span></button>
+          </div>
+        </form>
+        <div class="cd-prev"><div class="cd-stage"><canvas id="cd-cv" width="1080" height="1350" role="img"></canvas><div class="cd-ped" aria-hidden="true"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RANK VAULT ============ -->
+  <section class="view" id="v-vault" hidden>
+    <div class="sec" id="vt-groups">
+      <h1 class="sec-h"><img src="assets/ui/ui_crown.webp" alt="" width="34" height="34"><span class="L-ar">خزنة الرتب</span><span class="L-en">Rank Vault</span></h1>
+    </div>
+    <div class="vt-ov" id="vt-ov" role="dialog" aria-modal="true" aria-labelledby="vt-name" hidden>
+      <button type="button" class="vt-x" id="vt-x">×</button>
+      <div class="vt-stage"><div class="mv-box" id="vt-mv"></div></div>
+      <div class="vt-bar">
+        <button type="button" class="vt-arr" id="vt-prev"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="vt-meta"><b id="vt-name"></b><small id="vt-n"></small></div>
+        <button type="button" class="vt-arr" id="vt-next"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<footer class="foot">
+  <p><a href="/rift-counter/"><span class="L-ar">← الرجوع إلى Rift Counter</span><span class="L-en">← Back to Rift Counter</span></a></p>
+  <p class="L-ar">Rift Counter / أساطير الريفت غير معتمد من Riot Games ولا يعكس آراء أو وجهات نظر Riot Games أو أي شخص مشارك رسميًا في إنتاج أو إدارة ممتلكات Riot Games. Riot Games وجميع الممتلكات المرتبطة بها علامات تجارية أو علامات تجارية مسجّلة لشركة Riot Games, Inc.</p>
+  <p class="L-en" dir="ltr">Rift Counter / أساطير الريفت isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="ambient.js?v=20261213" defer></script>
+<script src="app.js?v=20261213" defer></script>
+<script src="loyalty.js?v=20261213" defer></script>
+<script src="vault.js?v=20261213" defer></script>
+</body>
+</html>
