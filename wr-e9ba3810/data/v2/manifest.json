@@ -1,0 +1,75 @@
+{
+  "data_version": 2,
+  "files": [
+    {
+      "name": "champion_forms.dat",
+      "sha256": "e642c086d10390116aca9520f6bac33108c10dde9488aa8740354b5bbc572368",
+      "size": 630
+    },
+    {
+      "name": "champions_tagged.dat",
+      "sha256": "5eb151ff3b03efd7ad3c0aa8f31bd0b771b23897158a7f74dff684ffd7b9a497",
+      "size": 125309
+    },
+    {
+      "name": "combos.dat",
+      "sha256": "32b91035098ebfb58dd09984882f0926f838ad562a33de7121f3cff1f41fa795",
+      "size": 25489
+    },
+    {
+      "name": "counters.dat",
+      "sha256": "be94dcb0e58095bd406dd42f86ed8fa5dbd1e6e871bf76dbdc3ee51a6bd80819",
+      "size": 51297
+    },
+    {
+      "name": "items_tagged.dat",
+      "sha256": "e1189bb6cab9d116a31f5e75fd792e3008bf07bdc963574754ea24fa430de148",
+      "size": 39117
+    },
+    {
+      "name": "lane_rush.dat",
+      "sha256": "c93eaa2ad5accef62a1e1f183d6450a6ba7ce63ac49719815cd259b6fd78943a",
+      "size": 1243
+    },
+    {
+      "name": "patch_notes.dat",
+      "sha256": "b8e64213a427cf6218e3af3070bd9abde219118882ff03f0fc3c059c686e71a0",
+      "size": 4487
+    },
+    {
+      "name": "rules.dat",
+      "sha256": "19eb90cdbbeac09d7f2b0d1def810464b306153110533e9330f86be12dd5c142",
+      "size": 1096
+    },
+    {
+      "name": "rune_rules.dat",
+      "sha256": "8f19ef3cfc616529f79ae633dca81113fad9d36e77372a508ba6f6878b7ffa9e",
+      "size": 1674
+    },
+    {
+      "name": "runes.dat",
+      "sha256": "e528f7958a7536f6d5583617daa19a0543a2d1516ca6c741b53fcafe38950453",
+      "size": 4770
+    },
+    {
+      "name": "smart_builds.dat",
+      "sha256": "381decd17785c0e8c7fe44d76ed761f063c3f191193cb8d84a399c526055245c",
+      "size": 99521
+    },
+    {
+      "name": "spells_rules.dat",
+      "sha256": "90a96e693dccf95a674af39cc6703f4d0d0c2e007c6354f4c8e42addf7383fdf",
+      "size": 1170
+    },
+    {
+      "name": "summoner_spells.dat",
+      "sha256": "4fad8bd43f791a0029bfebc8e0cb8d402b2ba421f4af0072aac42f3216aa7f36",
+      "size": 1156
+    },
+    {
+      "name": "tier_stats.dat",
+      "sha256": "3687040d38766d2e55df0614c0c3aa83b30d6df8b8ade5da2c01ce483eb12d56",
+      "size": 18614
+    }
+  ]
+}
