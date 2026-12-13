@@ -1,5 +1,7 @@
 (function(){
 'use strict';
+window.lrTrack=function(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}};
+var lastSaga=null,lastChamp=null;
 var html=document.documentElement,$=function(id){return document.getElementById(id)};
 
 /* ================= config ================= */
@@ -39,7 +41,7 @@ var SIG={
   runeterra:'M50 6L58 42L94 50L58 58L50 94L42 58L6 50L42 42Z'
 };
 var REL={rival:['منافس','Rival'],ally:['حليف','Ally'],family:['عائلة','Family'],nemesis:['عدو لدود','Nemesis']};
-var MV_SRC='vendor/model-viewer.min.js?v=20261213c';
+var MV_SRC='vendor/model-viewer.min.js?v=20261213d';
 var FS=[16,18,20,22,24,26];
 
 var D={regions:{},champions:{},sagas:{},sagaIds:[],weapons:{},medals:{}},ids=[],lang='ar',view=null,homeY=0,filter=null,cur={},
@@ -399,6 +401,7 @@ function showHome(sec){
 }
 function showRegion(slug,keep){
   var prev=setView('region'),r=reg(slug),list=regionChamps(slug);
+  lrTrack('lore_region_open',{region_id:slug});
   setActiveNav('regions');theme(slug);
   if(window.LoreAmbient)LoreAmbient.start(slug);
   var pano=$('rv-pano');pano.hidden=false;pano.onerror=function(){pano.hidden=true};
@@ -438,6 +441,8 @@ function showReader(sid,n,cid,keep){
   if(cid){ctx=sagaOf(cid);}else{cid=chapters(sid)[n-1].id;ctx={id:sid,n:n};}
   var prev=setView('reader'),same=prev==='reader'&&cur.cid===cid&&cur.sid===(ctx&&ctx.id);
   var c=D.champions[cid],s=ctx&&D.sagas[ctx.id],chs=ctx?chapters(ctx.id):null,chap=ctx?chs[ctx.n-1]:null;
+  if(!same&&ctx&&(ctx.id!==lastSaga||ctx.n===1)){lastSaga=ctx.id;lrTrack('lore_saga_open',{saga_id:ctx.id});}
+  if(cid!==lastChamp){lastChamp=cid;lrTrack('lore_champion_view',{champion_id:cid});}
   setActiveNav(ctx?'sagas':'champions');theme(c.region);
   if(window.LoreAmbient)LoreAmbient.start(c.region);
   rdId=cid;cur={cid:cid,sid:ctx&&ctx.id};
@@ -487,6 +492,7 @@ function showReader(sid,n,cid,keep){
   if(w)MV.mount($('rd-mv'),w,(lang==='ar'?'سلاح ':'Weapon of ')+cn(c),portrait(cid));else MV.detach();
   if(w&&ctx&&chs)prefetchNb(chs,ctx.n,w);
   $('rd-build').href='/rift-counter/ios/#/champion/'+encodeURIComponent(cid);
+  $('rd-build').onclick=function(){lrTrack('lore_build_click',{champion_id:cid})};
 
   renderMore(c,cid,ctx,chs);
   if(!keep&&!same){
@@ -597,9 +603,9 @@ function getJSON(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok
 if(ls('rc-lang')==='en')setLang('en',true);
 setMapView(matchMedia('(max-width:700px)').matches?'cards':'map');
 Promise.all([
-  getJSON('data/lore.json?v=20261213c'),
-  getJSON('data/sagas.json?v=20261213c').catch(function(){return {}}),
-  getJSON('models/manifest.json?v=20261213c').catch(function(){return {}}),
+  getJSON('data/lore.json?v=20261213d'),
+  getJSON('data/sagas.json?v=20261213d').catch(function(){return {}}),
+  getJSON('models/manifest.json?v=20261213d').catch(function(){return {}}),
   new Promise(function(res){if(document.readyState==='complete')res();else document.addEventListener('DOMContentLoaded',res,{once:true})})
 ]).then(function(r){
   var d=r[0];D.regions=d.regions||{};D.champions=d.champions||{};D.sagas=r[1]||{};

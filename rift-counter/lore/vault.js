@@ -43,6 +43,7 @@ function label(){
 }
 function mount(){
   var it=ITEMS[idx],box=$('vt-mv');
+  if(window.lrTrack)lrTrack('lore_rank_vault_open',{rank_id:it[0]});
   box.classList.add('swap');clearTimeout(swapT);
   setTimeout(function(){
     if(ov.hidden)return;

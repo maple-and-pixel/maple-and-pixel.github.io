@@ -407,9 +407,10 @@ function build(){
   $('cd-ed').addEventListener('submit',function(e){e.preventDefault()});
   $('cd-dl').addEventListener('click',function(){
     var btn=this;if(!S.champ||btn.disabled)return;btn.disabled=true;btn.setAttribute('aria-busy','true');
+    var trk={champion_id:S.champ};if(S.rank&&/^[a-z_]+$/.test(S.rank))trk.rank_id=S.rank;
     makeBlob().then(function(blob){
       var url=URL.createObjectURL(blob),a=h('a',{href:url,download:'rift-legends-'+S.champ+'.png'});
-      document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},8000);
+      document.body.appendChild(a);a.click();a.remove();if(window.lrTrack)lrTrack('lore_card_download',trk);setTimeout(function(){URL.revokeObjectURL(url)},8000);
     }).catch(function(e){console.error(e)}).then(function(){btn.disabled=false;btn.removeAttribute('aria-busy')});
   });
   $('cd-copy').addEventListener('click',share);
