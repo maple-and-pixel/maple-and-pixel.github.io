@@ -39,7 +39,7 @@ var SIG={
   runeterra:'M50 6L58 42L94 50L58 58L50 94L42 58L6 50L42 42Z'
 };
 var REL={rival:['منافس','Rival'],ally:['حليف','Ally'],family:['عائلة','Family'],nemesis:['عدو لدود','Nemesis']};
-var MV_SRC='vendor/model-viewer.min.js?v=20261213';
+var MV_SRC='vendor/model-viewer.min.js?v=20261213c';
 var FS=[16,18,20,22,24,26];
 
 var D={regions:{},champions:{},sagas:{},sagaIds:[],weapons:{},medals:{}},ids=[],lang='ar',view=null,homeY=0,filter=null,cur={},
@@ -133,11 +133,37 @@ var MV={el:null,img:null,state:0,box:null,fb:null,alt:'',
         'shadow-intensity':'0.8',exposure:'1.15','camera-orbit':'28deg 80deg 130%','min-camera-orbit':'auto auto 85%','max-camera-orbit':'auto auto 240%','field-of-view':'32deg',bounds:'tight','environment-image':'neutral','interaction-prompt':'auto','touch-action':'pan-y'};
       for(var k in A)e.setAttribute(k,A[k]);
       e.addEventListener('load',function(){try{if(e.updateFraming)Promise.resolve(e.updateFraming()).then(function(){e.cameraOrbit='28deg 80deg 130%'}).catch(function(){})}catch(x){}});
+      this.mkPoster(e);
     }
     if(e.parentNode!==box)box.appendChild(e);
-    if(e.getAttribute('src')!==src)e.setAttribute('src',src);
+    this.poTxt(this.po.b.hidden===false);
+    if(e.getAttribute('src')!==src){this.arm(e,src,fb);e.setAttribute('src',src);}
     e.setAttribute('alt',alt||'');
   },
+  mkPoster:function(e){
+    var self=this,r=h('div',{class:'mv-poster',slot:'poster'},[
+      h('span',{class:'mv-orb'},[h('i',{class:'mv-ring'}),h('i',{class:'mv-ring r2'}),h('img',{alt:'',width:160,height:160,decoding:'async'})]),
+      h('span',{class:'mv-pt'}),h('button',{type:'button',class:'btn mv-retry',hidden:true})]);
+    this.po={r:r,img:r.querySelector('img'),t:r.querySelector('.mv-pt'),b:r.querySelector('.mv-retry')};
+    e.appendChild(r);
+    function stop(){clearTimeout(self.tm);self.po.r.classList.remove('on');self.po.b.hidden=true;self.poTxt(false)}
+    e.addEventListener('load',function(){if(e.getAttribute('src')!==self.cs)return;stop();try{if(e.dismissPoster)e.dismissPoster()}catch(x){}});
+    e.addEventListener('error',function(){if(e.getAttribute('src')===self.cs)self.stuck()});
+    this.po.b.addEventListener('click',function(){
+      var s=self.cs;if(!s)return;self.arm(e,s,null);e.removeAttribute('src');
+      setTimeout(function(){if(self.cs===s)e.setAttribute('src',s)},60);
+    });
+  },
+  poTxt:function(bad){var p=this.po;if(!p)return;p.t.textContent=bad?(lang==='ar'?'تعذّر تحميل الأثر':'Couldn\'t load the relic'):(lang==='ar'?'جاري استحضار الأثر…':'Summoning the relic…');p.b.textContent=lang==='ar'?'إعادة المحاولة':'Retry'},
+  arm:function(e,src,fb){
+    var p=this.po,self=this;if(!p)return;
+    if(fb)p.img.src=fb;
+    this.cs=src;clearTimeout(this.tm);
+    p.r.classList.add('on');p.b.hidden=true;this.poTxt(false);
+    try{if(e.showPoster)e.showPoster()}catch(x){}
+    this.tm=setTimeout(function(){if(self.cs===src)self.stuck()},12000);
+  },
+  stuck:function(){clearTimeout(this.tm);if(this.po){this.po.r.classList.add('on');this.po.b.hidden=false;this.poTxt(true)}},
   detach:function(){this.box=null;[this.el,this.img].forEach(function(n){if(n&&n.parentNode)n.parentNode.removeChild(n)})}
 };
 
@@ -397,6 +423,16 @@ var rdId=null,rdKey=null,rdMax=0,rdSaga=null;
 function readSet(sid){var a=lsj('lr-read-'+sid,[]);return Array.isArray(a)?a:[]}
 function sagaDone(sid){if(!D.sagas[sid])return false;var a=readSet(sid),ch=chapters(sid);return ch.length>0&&ch.every(function(c){return a.indexOf(c.id)>-1})}
 function markRead(sid,cid){if(!sid)return;var a=readSet(sid);if(a.indexOf(cid)<0){a.push(cid);ls('lr-read-'+sid,JSON.stringify(a))}}
+var PFS=new Set();
+function prefetchNb(chs,n,cur){
+  if(MV.state===3||(navigator.connection&&navigator.connection.saveData))return;
+  var go=function(){[n-2,n].forEach(function(i){
+    var ch=chs[i],u=ch&&D.weapons[ch.id];
+    if(!u||u===cur||PFS.has(u))return;PFS.add(u);
+    try{fetch(u,{priority:'low',credentials:'same-origin'}).catch(function(){})}catch(x){}
+  })};
+  if(window.requestIdleCallback)requestIdleCallback(go,{timeout:3000});else setTimeout(go,1500);
+}
 function showReader(sid,n,cid,keep){
   var ctx;
   if(cid){ctx=sagaOf(cid);}else{cid=chapters(sid)[n-1].id;ctx={id:sid,n:n};}
@@ -449,6 +485,7 @@ function showReader(sid,n,cid,keep){
   var w=D.weapons[cid];
   $('rd-stage').hidden=!w;
   if(w)MV.mount($('rd-mv'),w,(lang==='ar'?'سلاح ':'Weapon of ')+cn(c),portrait(cid));else MV.detach();
+  if(w&&ctx&&chs)prefetchNb(chs,ctx.n,w);
   $('rd-build').href='/rift-counter/ios/#/champion/'+encodeURIComponent(cid);
 
   renderMore(c,cid,ctx,chs);
@@ -544,7 +581,7 @@ function route(keep){
   keep=keep===true;
   var hs=decodeURIComponent(location.hash.replace(/^#/,'')),m;
   closeMenu();
-  if((m=/^c\/([a-z0-9-]+)$/.exec(hs))&&D.champions[m[1]])return showReader(null,0,m[1],keep);
+  if((m=/^(?:c|champion)\/([a-z0-9-]+)$/.exec(hs))&&D.champions[m[1]])return showReader(null,0,m[1],keep);
   if((m=/^s\/([a-z0-9-]+)\/(\d+)$/.exec(hs))&&D.sagas[m[1]]){var n=+m[2];if(n>=1&&n<=chapters(m[1]).length)return showReader(m[1],n,null,keep);}
   if((m=/^r\/([a-z0-9-]+)$/.exec(hs))&&D.regions[m[1]])return showRegion(m[1],keep);
   if((m=/^card(?:\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?)?$/.exec(hs))&&window.LoreCard){var pc=setView('card');setActiveNav('card');
@@ -560,9 +597,9 @@ function getJSON(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok
 if(ls('rc-lang')==='en')setLang('en',true);
 setMapView(matchMedia('(max-width:700px)').matches?'cards':'map');
 Promise.all([
-  getJSON('data/lore.json?v=20261213'),
-  getJSON('data/sagas.json?v=20261213').catch(function(){return {}}),
-  getJSON('models/manifest.json?v=20261213').catch(function(){return {}}),
+  getJSON('data/lore.json?v=20261213c'),
+  getJSON('data/sagas.json?v=20261213c').catch(function(){return {}}),
+  getJSON('models/manifest.json?v=20261213c').catch(function(){return {}}),
   new Promise(function(res){if(document.readyState==='complete')res();else document.addEventListener('DOMContentLoaded',res,{once:true})})
 ]).then(function(r){
   var d=r[0];D.regions=d.regions||{};D.champions=d.champions||{};D.sagas=r[1]||{};

@@ -498,6 +498,22 @@ html[dir="rtl"] .cd-hd::after{background:linear-gradient(270deg,var(--gold-hi),v
 @media (max-width:600px){.vt-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}.vt-meta b{font-size:1.3rem}}
 @media (prefers-reduced-motion:reduce){.vt-stage .mv-box,.vt-it{transition:none}}
 
+/* loading poster: summoned relic */
+.mv-poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:transparent;opacity:0;pointer-events:none;transition:opacity .35s}
+.mv-poster.on{opacity:1}
+.mv-poster.on .mv-retry{pointer-events:auto}
+.mv-orb{position:relative;width:min(60%,120px);aspect-ratio:1;display:grid;place-items:center}
+.mv-orb img{width:72%;height:72%;border-radius:50%;object-fit:cover;filter:grayscale(.15) brightness(1.05) contrast(1.05);box-shadow:0 0 22px var(--region-glow,rgba(200,155,60,.4)),0 0 0 1px var(--region-accent,var(--gold));animation:mvPulse 2.4s ease-in-out infinite}
+.mv-orb::after{content:'';position:absolute;width:72%;height:72%;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(240,210,138,.18) 50%,transparent 65%);background-size:250% 100%;animation:mvSweep 2.2s linear infinite}
+.mv-ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--region-accent,var(--gold));border-top-color:transparent;border-bottom-color:transparent;opacity:.85;animation:mvSpin 5s linear infinite;
+  background:repeating-conic-gradient(var(--region-accent,var(--gold)) 0 1.5deg,transparent 1.5deg 15deg);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63% 70%,transparent 71%);mask:radial-gradient(circle,transparent 62%,#000 63% 70%,transparent 71%)}
+.mv-ring.r2{inset:7%;border:1px dashed var(--gold);background:none;-webkit-mask:none;mask:none;animation-direction:reverse;animation-duration:8s}
+.mv-pt{color:var(--gold-hi);font-weight:700;font-size:.95rem;text-align:center}
+.mv-retry[hidden]{display:none!important}
+@keyframes mvSpin{to{transform:rotate(360deg)}}
+@keyframes mvSweep{from{background-position:150% 0}to{background-position:-100% 0}}
+@keyframes mvPulse{50%{filter:grayscale(.1) brightness(1.15) contrast(1.05)}}
+@media (prefers-reduced-motion:reduce){.mv-ring,.mv-orb::after,.mv-orb img{animation:none}}
 /* 2D fallback when model-viewer is unavailable */
 .mv-2d{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10%;box-sizing:border-box;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
 .vt-stage .mv-2d{padding:6%}

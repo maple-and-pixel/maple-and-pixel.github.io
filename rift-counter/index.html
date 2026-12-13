@@ -132,7 +132,14 @@ a{color:var(--cyan-hi)}
 /* ---------- top bar ---------- */
 .top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--gold-hi);text-decoration:none;letter-spacing:.3px}
-.brand img{width:34px;height:34px;border-radius:8px}
+.brand img{width:40px;height:40px;border-radius:0;border:0;background:none;box-shadow:none}
+.top-actions{display:flex;align-items:center;gap:10px}
+.dc{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);background:#0a1020;color:var(--gold-hi);transition:border-color .2s,box-shadow .2s}
+.dc:hover,.dc:focus-visible{border-color:var(--gold-hi);box-shadow:0 0 12px rgba(200,155,60,.45);outline:none}
+.dc svg{width:20px;height:20px}
+.divider{position:relative;height:9px;margin:2px 0 0;display:flex;align-items:center}
+.divider::before{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(200,155,60,.55) 12%,rgba(200,155,60,.55) 88%,transparent)}
+.divider i{position:absolute;inset-inline-start:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;transform:rotate(45deg);background:var(--cyan);box-shadow:0 0 0 1px var(--gold)}
 .lang{
   font:inherit;font-weight:700;font-size:14px;color:var(--gold-hi);cursor:pointer;
   background:rgba(12,28,51,.8);border:1px solid var(--gold-lo);border-radius:999px;
@@ -141,17 +148,19 @@ a{color:var(--cyan-hi)}
 .lang:hover{border-color:var(--gold);color:#fff}
 
 /* ---------- hero ---------- */
-.hero{display:grid;gap:28px;align-items:center;padding:20px 0 48px;text-align:center}
-.emblem{position:relative;width:min(62vw,260px);margin:0 auto}
-.emblem::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,rgba(10,200,185,.35),transparent 65%);animation:pulse 5s ease-in-out infinite}
-.emblem img{position:relative;width:100%;height:auto;display:block;border-radius:22%;box-shadow:0 0 0 1px rgba(200,170,110,.35),0 20px 50px rgba(0,0,0,.55)}
-@keyframes pulse{50%{transform:scale(1.07);opacity:.7}}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 0 10px;text-align:center}
+.emblem{position:relative;z-index:1;width:150px;height:150px;margin:0 auto}
+.emblem::before{content:"";position:absolute;inset:-45%;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(200,155,60,.28) 0%,rgba(200,155,60,.08) 40%,transparent 70%)}
+.emblem-art{position:absolute;z-index:-1;left:50%;top:50%;width:420px;height:260px;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+.emblem img,.emblem model-viewer{position:relative;width:100%;height:100%;display:block;border:0;border-radius:0;background:transparent;box-shadow:none;object-fit:contain}
+.emblem model-viewer{--poster-color:transparent}
+@media (max-width:640px){.emblem{width:110px;height:110px}.emblem-art{width:260px;height:161px}.hero{gap:4px;padding:14px 0 6px}}
 h1{
   margin:0;font-size:clamp(2.3rem,9vw,3.6rem);line-height:1.1;font-weight:900;letter-spacing:.5px;
   background:linear-gradient(180deg,var(--gold-hi) 15%,var(--gold) 60%,#a8864a);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.tagline{margin:10px 0 26px;font-size:clamp(1.1rem,4.4vw,1.4rem);font-weight:700;color:var(--ink)}
+.tagline{margin:6px 0 16px;font-size:clamp(1.1rem,4.4vw,1.4rem);font-weight:700;color:var(--ink)}
 .cta{display:flex;flex-direction:column;align-items:center;gap:12px}
 .btn{
   --cut:12px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
@@ -240,9 +249,6 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
 
 /* ---------- desktop ---------- */
 @media (min-width:860px){
-  .hero{grid-template-columns:1fr 1fr;text-align:start;padding:50px 0 70px}
-  .emblem{width:340px;order:2}
-  .cta{align-items:flex-start}
   .feats{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:repeat(3,1fr)}
   .steps li{flex-direction:column;text-align:center}
@@ -250,10 +256,6 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
   .strip{padding-inline:max(16px,calc(50% - 130px))}
 }
 /* ---------- announcement pill + what's new ---------- */
-.ann-row{display:flex;justify-content:center;padding:14px 0 0}
-.ann{display:inline-block;max-width:100%;padding:7px 16px;border-radius:999px;text-align:center;text-decoration:none;font-size:.88rem;font-weight:700;line-height:1.5;color:var(--gold-hi);background:linear-gradient(180deg,rgba(15,36,64,.92),rgba(12,28,51,.92));border:1px solid rgba(200,170,110,.6);box-shadow:0 0 14px rgba(10,200,185,.28);animation:annGlow 3.6s ease-in-out infinite;transition:border-color .2s,color .2s}
-.ann:hover{border-color:var(--cyan-hi);color:#fff}
-@keyframes annGlow{50%{box-shadow:0 0 22px rgba(10,200,185,.55),0 0 6px rgba(200,170,110,.45);border-color:rgba(94,242,228,.75)}}
 .nw{padding:0 0 40px;margin-top:-20px;scroll-margin-top:12px}
 .nw-card{max-width:760px;margin:0 auto;padding:22px 20px}
 .nw-t{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 18px;font-size:1.2rem;font-weight:800;color:var(--gold)}
@@ -266,29 +268,44 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
 .tag{display:inline-block;margin-inline-start:6px;padding:0 8px;border:1px solid rgba(10,200,185,.5);border-radius:999px;font-size:.68rem;font-weight:700;color:var(--cyan-hi);vertical-align:middle;line-height:1.7}
 .nw-i p{margin:0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
 @media (min-width:860px){.nw-grid{grid-template-columns:1fr 1fr;gap:22px 28px}}
-@media (prefers-reduced-motion:reduce){.ann{animation:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .sky i{display:none}
 }
-.cta-sub{display:block;font-size:.72em;opacity:.75;letter-spacing:.04em;margin-top:2px;white-space:nowrap}
-#cta-web > span{display:inline-block;text-align:center}
+#cta-main{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center}
+#cta-main{gap:14px}
+#cta-main>.btn-wrap{flex:0 0 auto;display:flex;position:relative;padding:2px 6px}
+#cta-main>.btn-wrap::before,#cta-main>.btn-wrap::after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 6px rgba(200,155,60,.6);z-index:2;pointer-events:none}
+#cta-main>.btn-wrap::before{inset-inline-start:2px}
+#cta-main>.btn-wrap::after{inset-inline-end:2px}
+#cta-main>.btn-wrap:has(#cta-btn){filter:drop-shadow(0 0 9px rgba(20,200,170,.35))}
+#cta-main .btn{--cut:10px;position:relative;isolation:isolate;min-height:52px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);background:linear-gradient(180deg,#5EF2E4,#C89B3C);clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+#cta-main .btn::before{content:"";position:absolute;inset:1px;z-index:-1;background:linear-gradient(135deg,#0b6b5e,#0f8f7c 50%,#0a5a50);clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
+#cta-main .btn.alt{background:var(--gold);color:#E8C77A;box-shadow:none;text-shadow:none}
+#cta-main .btn.alt::before{background:linear-gradient(180deg,#0b1220,#111a2c)}
+#cta-main>.btn-wrap .btn{width:100%;min-width:240px;padding:0 22px}
+#cta-main>.info-row{flex:0 0 100%;order:4;display:flex;justify-content:center}
+#cta-main .info{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;max-width:100%;padding:6px 16px;border:1px solid rgba(200,170,110,.45);border-radius:999px;background:rgba(10,25,47,.55);font-size:.88rem;color:var(--muted)}
+#cta-main .info .dl{margin:0;padding:0;border:0;background:none;gap:4px;font-size:inherit}
+#cta-main .info a{color:var(--gold);text-underline-offset:3px}
+#cta-main .info a:hover{color:var(--gold-hi)}
+@media (max-width:520px){#cta-main>.btn-wrap{flex-basis:100%}#cta-main>.btn-wrap .btn{min-width:0}}
 </style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <div class="wrap">
-  <div class="ann-row"><a class="ann" href="#new"><span lang="ar">✦ تحديث <bdi dir="ltr">v1.1.0</bdi>: النافذة العائمة ومسح اللقطة (Beta) · باتش <bdi dir="ltr">7.3h</bdi></span><span lang="en">✦ Update v1.1.0: floating window &amp; screenshot scan (Beta) · patch 7.3h</span></a></div>
   <header class="top">
-    <a class="brand" href="#top"><img src="assets/logo.webp" alt="" width="34" height="34">Rift Counter</a>
-    <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
+    <a class="brand" href="#top"><img src="/rift-counter/assets/rc_logo_96.webp" width="40" height="40" alt="">Rift Counter</a>
+    <div class="top-actions"><a class="dc" href="https://discord.gg/ayAEQ3M6r" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.028C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 01.078-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 01.079.01c.12.1.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a><button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button></div>
   </header>
+  <div class="divider" aria-hidden="true"><i></i></div>
 
   <main id="top">
     <section class="hero" aria-labelledby="t">
-      <div class="emblem"><img src="assets/logo.webp" width="512" height="512" alt="Rift Counter logo" fetchpriority="high"></div>
-      <div>
+      <div class="emblem" id="emblem"><svg class="emblem-art" viewBox="0 0 420 260" fill="none" stroke="#C89B3C" stroke-width="1" aria-hidden="true"><circle cx="210" cy="130" r="52" opacity=".45"/><circle cx="210" cy="130" r="74" opacity=".32"/><circle cx="210" cy="130" r="98" opacity=".25"/><path d="M112 130H22M308 130h90" opacity=".4"/><path d="M22 130l-7-5v10zM398 130l7-5v10z" fill="#C89B3C" opacity=".45"/><rect x="58" y="126" width="8" height="8" transform="rotate(45 62 130)" opacity=".45"/><rect x="354" y="126" width="8" height="8" transform="rotate(45 358 130)" opacity=".45"/></svg><img id="emblem-img" src="/rift-counter/assets/rc_logo_512.webp" width="512" height="512" alt="Rift Counter" fetchpriority="high"></div>
+      <div style="width:100%">
         <h1 id="t">Rift Counter</h1>
         <p class="tagline"><span lang="ar">البيلد الصح ضد أي فريق، في ثواني</span><span lang="en">The right build against any team, in seconds</span></p>
         <div class="cta" id="cta-main">
@@ -296,9 +313,8 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>
             <span lang="ar">حمّل التطبيق (Android)</span><span lang="en">Download for Android</span>
           </a></span>
-          <div class="meta" id="cta-meta"><span dir="ltr">v1.1.0 · Android 7+</span><span class="sep">|</span><a href="https://github.com/maple-and-pixel/rift-counter-releases/releases"><span lang="ar">كل الإصدارات</span><span lang="en">All releases</span></a></div>
-          <div class="dl" id="dl" hidden><span class="dl-n" dir="ltr" id="dl-n"></span> <span lang="ar">تحميل</span><span lang="en">downloads</span></div>
-          <span class="btn-wrap"><a class="btn alt" id="cta-web" href="/rift-counter/ios/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span lang="ar">افتح نسخة الويب<small class="cta-sub" dir="ltr">Web · iOS · PC</small></span><span lang="en">Open the web version<small class="cta-sub" dir="ltr">Web · iOS · PC</small></span></a></span>
+          <div class="info-row"><div class="info"><span class="meta" id="cta-meta"><bdi dir="ltr">v1.1.0</bdi> &bull; <span lang="ar">باتش <bdi dir="ltr">7.3h</bdi></span><span lang="en">Patch 7.3h</span></span><span class="dl" id="dl" hidden>&bull; <span class="dl-n" dir="ltr" id="dl-n"></span> <span lang="ar">تحميل</span><span lang="en">downloads</span></span><span class="sep">|</span><a href="https://github.com/maple-and-pixel/rift-counter-releases/releases"><span lang="ar">كل الإصدارات</span><span lang="en">All releases</span></a></div></div>
+          <span class="btn-wrap"><a class="btn alt" id="cta-web" href="/rift-counter/ios/"><span lang="ar">افتح نسخة الويب</span><span lang="en">Open the web version</span></a></span>
         </div>
         <script>
         (function(){
@@ -314,10 +330,35 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
           var w=document.getElementById('cta-web');if(w&&w.parentNode)w.parentNode.hidden=true;
         })();
         </script>
-        <style>.lore-card{display:flex;align-items:center;gap:12px;box-sizing:border-box;width:100%;max-width:440px;margin:22px auto 0;padding:12px 16px;min-height:64px;text-decoration:none;color:var(--ink);text-align:start;border:1px solid rgba(200,170,110,.55);border-radius:4px;background:linear-gradient(160deg,rgba(15,36,64,.94),rgba(6,13,26,.94));box-shadow:inset 0 0 0 1px rgba(200,170,110,.12),inset 0 1px 0 rgba(240,230,210,.08),0 8px 24px rgba(0,0,0,.4);transition:border-color .2s,box-shadow .2s}.lore-card:hover,.lore-card:focus-visible{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(200,170,110,.25),0 0 18px rgba(200,170,110,.32)}.lore-card img{flex:none;width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(200,170,110,.45))}.lore-card>span{flex:1;min-width:0}.lore-card b{display:block;color:var(--gold-hi);font-size:.98rem;line-height:1.35;overflow-wrap:anywhere}.lore-card small{display:block;color:var(--muted);font-size:.82rem;line-height:1.45;overflow-wrap:anywhere}</style>
-        <a class="lore-card" href="/rift-counter/lore/"><img src="/rift-counter/lore/assets/logo_rift_counter.webp" width="40" height="40" alt=""><span><b><span lang="ar">أساطير الريفت — عالم رونتيرا</span><span lang="en">Rift Legends — World of Runeterra</span></b><small><span lang="ar">ملاحم، أسلحة ثلاثية الأبعاد، وبطاقة ولاء باسمك</span><span lang="en">Sagas, 3D weapons and your own loyalty card</span></small></span></a>
       </div>
     </section>
+    <style>
+.lore-banner{position:relative;display:block;isolation:isolate;overflow:hidden;box-sizing:border-box;width:100%;max-width:1088px;margin:28px auto 44px;aspect-ratio:21/9;min-height:230px;text-decoration:none;color:var(--ink);background:#0a1020;border:1px solid rgba(200,170,110,.7);box-shadow:inset 0 0 0 3px #0a1020,inset 0 0 0 4px rgba(10,200,185,.35),0 0 22px rgba(200,170,110,.18),0 10px 30px rgba(0,0,0,.45);transition:border-color .2s,box-shadow .2s}
+.lore-banner:hover,.lore-banner:focus-visible{border-color:var(--gold-hi);box-shadow:inset 0 0 0 3px #0a1020,inset 0 0 0 4px rgba(94,242,228,.7),0 0 32px rgba(200,170,110,.45),0 10px 30px rgba(0,0,0,.45);outline:none}
+.lore-banner:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.lore-banner>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:left center}
+html[lang="en"] .lore-banner>img{transform:scaleX(-1)}
+.lore-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to left,rgba(10,16,32,.96) 0%,rgba(10,16,32,.88) 34%,rgba(10,16,32,0) 68%)}
+html[lang="en"] .lore-banner::before{background:linear-gradient(to right,rgba(10,16,32,.96) 0%,rgba(10,16,32,.88) 34%,rgba(10,16,32,0) 68%)}
+.lore-banner::after{content:"";position:absolute;inset:8px;pointer-events:none;border:1px solid transparent;background:linear-gradient(var(--gold),var(--gold)) top left/14px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) top left/1px 14px no-repeat,linear-gradient(var(--gold),var(--gold)) top right/14px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) top right/1px 14px no-repeat,linear-gradient(var(--gold),var(--gold)) bottom left/14px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) bottom left/1px 14px no-repeat,linear-gradient(var(--gold),var(--gold)) bottom right/14px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) bottom right/1px 14px no-repeat}
+.lore-body{position:absolute;inset-block:0;inset-inline-start:0;width:46%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:20px clamp(18px,3.4vw,40px);text-align:start}
+.lore-dia{display:inline-block;width:7px;height:7px;margin-inline-end:7px;vertical-align:middle;transform:rotate(45deg);background:linear-gradient(135deg,#F0E6D2,#C89B3C);box-shadow:0 0 6px rgba(200,155,60,.6)}
+.lore-badge{display:inline-block;align-self:flex-start;width:max-content;max-width:100%;padding:2px 12px;border-radius:999px;font-size:.78rem;font-weight:800;color:var(--cyan-hi);border:1px solid rgba(10,200,185,.6);background:rgba(10,200,185,.12)}
+.lore-title{margin:0;font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.15;font-weight:900;color:var(--gold);text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.lore-line{margin:0;color:var(--ink);font-size:clamp(.92rem,1.6vw,1.08rem);line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.lore-go{display:inline-block;margin-top:4px;padding:8px 20px;font-weight:800;font-size:.98rem;color:#1a1204;background:linear-gradient(180deg,var(--gold-hi),var(--gold) 60%,#a8864a);border:1px solid var(--gold-lo)}
+.lore-banner:hover .lore-go,.lore-banner:focus-visible .lore-go{filter:brightness(1.1)}
+@media (max-width:640px){
+  .lore-banner{aspect-ratio:auto;min-height:0;height:300px;margin-top:16px}
+  .lore-banner>img{object-position:20% top}
+  .lore-banner::before,html[lang="en"] .lore-banner::before{background:linear-gradient(to top,rgba(10,16,32,.97) 0%,rgba(10,16,32,.9) 45%,rgba(10,16,32,0) 78%)}
+  .lore-body,html[lang="en"] .lore-body{inset:auto 0 0 0;width:auto;align-items:stretch;justify-content:flex-end;gap:6px;padding:0 18px 16px}
+  .lore-badge{align-self:flex-start}
+  .lore-go{text-align:center;padding:10px 20px}
+}
+}
+</style>
+    <a class="lore-banner" href="/rift-counter/lore/"><img src="/rift-counter/assets/lore_banner_1600.webp" srcset="/rift-counter/assets/lore_banner_900.webp 900w, /rift-counter/assets/lore_banner_1600.webp 1600w" sizes="(max-width:640px) 100vw, (max-width:1152px) 94vw, 1088px" width="1600" height="686" alt="" loading="lazy" decoding="async"><span class="lore-body"><span class="lore-badge"><span class="lore-dia" aria-hidden="true"></span><span lang="ar">جديد</span><span lang="en">New</span></span><b class="lore-title"><span lang="ar">أساطير الريفت</span><span lang="en">Rift Legends</span></b><span class="lore-line"><span lang="ar">عالم رونتيرا كما لم تره من قبل.</span><span lang="en">Runeterra, as you&rsquo;ve never seen it before.</span></span><span class="lore-go"><span lang="ar">استكشف الآن &larr;</span><span lang="en">Explore now &rarr;</span></span></span></a>
 
     <section class="nw" id="new" aria-labelledby="nw-h">
       <div class="bevel nw-card">
@@ -587,6 +628,32 @@ footer .copy{color:var(--gold);font-weight:700;margin-top:16px}
     else if(e.key==='ArrowLeft'){e.preventDefault();go(cur+(rtl?1:-1))}
   });
   mark();
+})();
+</script>
+<script>
+(function(){
+  try{
+    var mq=window.matchMedia;
+    if(!mq||mq('(prefers-reduced-motion:reduce)').matches)return;
+    window.addEventListener('load',function(){
+      var box=document.getElementById('emblem'),img=document.getElementById('emblem-img');
+      if(!box||!img)return;
+      import('/rift-counter/lore/vendor/model-viewer.min.js?v=20261213c').then(function(){
+        var mv=document.createElement('model-viewer');
+        mv.setAttribute('src','/rift-counter/lore/models/regions/rift_counter.glb');
+        mv.setAttribute('poster','/rift-counter/assets/rc_logo_512.webp');
+        mv.setAttribute('interaction-prompt','none');mv.setAttribute('disable-zoom','');mv.setAttribute('disable-pan','');
+        mv.setAttribute('camera-orbit','0deg 90deg auto');mv.setAttribute('auto-rotate','');mv.setAttribute('rotation-per-second','20deg');mv.setAttribute('auto-rotate-delay','0');mv.setAttribute('exposure','1.1');mv.setAttribute('shadow-intensity','0');
+        mv.setAttribute('environment-image','neutral');mv.setAttribute('alt','Rift Counter');
+        mv.style.background='transparent';mv.style.opacity='0';mv.style.position='absolute';mv.style.inset='0';
+        mv.addEventListener('load',function(){
+          try{mv.style.position='relative';mv.style.opacity='1';if(img.parentNode)img.parentNode.replaceChild(mv,img)}catch(e){}
+        },{once:true});
+        mv.addEventListener('error',function(){try{mv.remove()}catch(e){}},{once:true});
+        box.appendChild(mv);
+      }).catch(function(){});
+    });
+  }catch(e){}
 })();
 </script>
 </body>
