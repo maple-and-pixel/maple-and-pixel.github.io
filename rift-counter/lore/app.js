@@ -41,7 +41,7 @@ var SIG={
   runeterra:'M50 6L58 42L94 50L58 58L50 94L42 58L6 50L42 42Z'
 };
 var REL={rival:['منافس','Rival'],ally:['حليف','Ally'],family:['عائلة','Family'],nemesis:['عدو لدود','Nemesis']};
-var MV_SRC='vendor/model-viewer.min.js?v=20261213d';
+var MV_SRC='vendor/model-viewer.min.js?v=20261213e';
 var FS=[16,18,20,22,24,26];
 
 var D={regions:{},champions:{},sagas:{},sagaIds:[],weapons:{},medals:{}},ids=[],lang='ar',view=null,homeY=0,filter=null,cur={},
@@ -601,11 +601,11 @@ addEventListener('hashchange',function(){route()});
 /* ================= boot ================= */
 function getJSON(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.json()})}
 if(ls('rc-lang')==='en')setLang('en',true);
-setMapView(matchMedia('(max-width:700px)').matches?'cards':'map');
+setMapView('map');
 Promise.all([
-  getJSON('data/lore.json?v=20261213d'),
-  getJSON('data/sagas.json?v=20261213d').catch(function(){return {}}),
-  getJSON('models/manifest.json?v=20261213d').catch(function(){return {}}),
+  getJSON('data/lore.json?v=20261213e'),
+  getJSON('data/sagas.json?v=20261213e').catch(function(){return {}}),
+  getJSON('models/manifest.json?v=20261213e').catch(function(){return {}}),
   new Promise(function(res){if(document.readyState==='complete')res();else document.addEventListener('DOMContentLoaded',res,{once:true})})
 ]).then(function(r){
   var d=r[0];D.regions=d.regions||{};D.champions=d.champions||{};D.sagas=r[1]||{};
